@@ -7387,12 +7387,17 @@ function _coCuponCargar(){
   return _coCuponesProm;
 }
 
-function _coCuponVigente(c){
-  if(!c || c.activo===false) return false;
-  if(c.desde){ var d=new Date(c.desde+'T00:00:00'); if(!isNaN(d.getTime()) && new Date()<d) return false; }
-  /* 'hasta' es el ultimo dia inclusive, por eso 23:59:59. */
-  if(c.hasta){ var h=new Date(c.hasta+'T23:59:59'); if(!isNaN(h.getTime()) && new Date()>h) return false; }
-  return true;
+/* Devuelve '' si el cupon sirve, o el motivo para mostrarle al cliente.
+   Las fechas se arman sin zona horaria, asi que valen en la hora del cliente:
+   'hasta' es el ultimo dia INCLUSIVE (de ahi el 23:59:59). */
+function _coCuponMotivo(c){
+  if(!c) return 'Ese código no existe.';
+  if(c.activo===false) return 'Ese cupón no está disponible.';
+  if(c.desde){ var d=new Date(c.desde+'T00:00:00'); if(!isNaN(d.getTime()) && new Date()<d) return 'Ese cupón todavía no está disponible.'; }
+  if(c.hasta){ var h=new Date(c.hasta+'T23:59:59'); if(!isNaN(h.getTime()) && new Date()>h) return 'Ese cupón ya venció.'; }
+  var pct=Number(c.porcentaje);
+  if(!(pct>0 && pct<=100)) return 'Ese cupón no es válido.';
+  return '';
 }
 
 function _coCuponDescuento(total){
@@ -7432,13 +7437,11 @@ function coCuponAplicar(){
     for(var k=0;k<lista.length;k++){
       if(String(lista[k].codigo||'').trim().toUpperCase()===cod){ c=lista[k]; break; }
     }
-    var pct=c?Number(c.porcentaje):0;
-    if(!c){ _coCupon=null; _coCuponDecir('Ese código no existe.',false); }
-    else if(!_coCuponVigente(c)){ _coCupon=null; _coCuponDecir('Ese cupón ya venció.',false); }
-    else if(!(pct>0 && pct<=100)){ _coCupon=null; _coCuponDecir('Ese cupón no es válido.',false); }
+    var motivo=_coCuponMotivo(c);
+    if(motivo){ _coCupon=null; _coCuponDecir(motivo,false); }
     else {
-      _coCupon={codigo:cod, porcentaje:pct};
-      _coCuponDecir('Cupón aplicado: '+pct+'% de descuento.',true,true);
+      _coCupon={codigo:cod, porcentaje:Number(c.porcentaje)};
+      _coCuponDecir('Cupón aplicado: '+_coCupon.porcentaje+'% de descuento.',true,true);
       try{ _track('cupon_aplicado_may'); }catch(e){}
     }
     _coRenderSummary();
