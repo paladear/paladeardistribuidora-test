@@ -1,0 +1,11 @@
+{
+  "_ayuda": "Cupones de la tienda mayorista. 'codigo' no distingue mayusculas. 'porcentaje' es el descuento sobre el total. 'hasta' es el ultimo dia en que funciona (inclusive), formato AAAA-MM-DD; dejalo en null si no vence. Para apagar un cupon sin borrarlo, pone 'activo': false.",
+  "cupones": [
+    {
+      "codigo": "BIENVENIDA10",
+      "porcentaje": 10,
+      "hasta": "2026-12-31",
+      "activo": true
+    }
+  ]
+}
