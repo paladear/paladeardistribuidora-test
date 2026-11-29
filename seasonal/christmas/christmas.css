@@ -21,9 +21,13 @@
    imagen y su centro cae en (53,6% / 57,1%). Al 152,1% del .logo-wrap el
    circulo mide lo mismo que medía el .logo y queda centrado. */
 .pal-christmas .header .logo{visibility:hidden!important}
-/* El .logo-wrap trae overflow:hidden y recortaba el gorro, que es justamente
-   lo que sobresale arriba y a la izquierda: se veia solo el circulo. */
-.pal-christmas .header .logo-wrap{position:relative;overflow:visible!important}
+/* Dos cosas del .logo-wrap:
+   - trae overflow:hidden y recortaba el gorro, que es justamente lo que
+     sobresale arriba y a la izquierda: se veia solo el circulo;
+   - trae background propio y un border de 2px blanco al 92%, que quedaba
+     como un aro traslucido alrededor del logo una vez escondida la imagen. */
+.pal-christmas .header .logo-wrap{position:relative;overflow:visible!important;
+  background:none!important;border:0!important;box-shadow:none!important}
 .pal-christmas .header .logo-wrap::after{content:'';position:absolute;z-index:12;
   pointer-events:none;user-select:none;
   left:-31.5%;top:-29.6%;width:152.1%;aspect-ratio:430/394;
@@ -34,10 +38,12 @@
    Reemplaza el icono de Ofertas. Es el mismo archivo que usa la minorista. */
 .pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]{position:relative}
 .pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]>img{visibility:hidden}
+/* Mismo tamaño (27px) y mismos azules (#2f668e / #79a9c8) que los otros
+   iconos de la barra. La foto del regalo desentonaba: era la unica a color. */
 .pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]::after{content:'';
   position:absolute;pointer-events:none;user-select:none;
-  width:26px;height:26px;left:50%;transform:translateX(-50%);
-  background:url('regalo-navidad.webp') center/contain no-repeat}
+  width:27px;height:27px;left:50%;transform:translateX(-50%);
+  background:url('icono-regalo.svg') center/contain no-repeat}
 
 /* ── HERO ────────────────────────────────────────────────────────────
    El texto del hero (.may-hero-mob) hasta ahora solo se mostraba en mobile:
