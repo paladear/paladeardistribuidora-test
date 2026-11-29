@@ -44,31 +44,33 @@
    Los cuatro beneficios no se repiten aca a proposito: ya estan en HTML en la
    franja «Como comprar», justo debajo del hero. */
 @media(min-width:761px){
-  .pal-christmas .may-hero-mob{
+  body.pal-christmas .may-home-hero .may-hero-mob{
     display:block;position:absolute;z-index:3;
     left:max(4vw,30px);top:50%;transform:translateY(-50%);
     max-width:min(46%,560px);color:#0b3a65;text-align:left
   }
-  .pal-christmas .may-hero-mob-kicker{
-    display:block;margin-bottom:12px;color:#2d6087;
+  body.pal-christmas .may-home-hero span.may-hero-mob-kicker{
+    display:block;margin-bottom:12px;color:#2d6087;white-space:normal;
     font-size:clamp(12px,1.05vw,14px);font-weight:800;letter-spacing:.22em;text-transform:uppercase
   }
-  .pal-christmas .may-hero-mob-title{
-    margin:0;color:#0b3a65;font-size:clamp(32px,3.5vw,52px);font-weight:900;
+  body.pal-christmas .may-home-hero h1.may-hero-mob-title{
+    margin:0;color:#0b3a65;white-space:normal;text-transform:none;
+    font-size:clamp(32px,3.5vw,52px);font-weight:900;
     line-height:1.04;letter-spacing:-.03em
   }
-  .pal-christmas .may-hero-mob-sub{
-    max-width:30ch;margin:16px 0 0;color:#1f5178;
+  body.pal-christmas .may-home-hero p.may-hero-mob-sub{
+    max-width:30ch;margin:16px 0 0;color:#1f5178;white-space:normal;
     font-size:clamp(15px,1.25vw,18px);font-weight:500;line-height:1.45
   }
-  .pal-christmas .may-hero-mob-cta{
+  body.pal-christmas .may-home-hero button.may-hero-mob-cta{
     display:inline-flex;align-items:center;gap:10px;margin-top:22px;
     min-height:52px;padding:0 30px;border:0;border-radius:999px;
     background:#2f6d99;color:#fff;font:800 16px/1 'Montserrat',sans-serif;
     box-shadow:0 10px 24px rgba(20,60,92,.28);cursor:pointer;
     transition:transform .18s ease, box-shadow .18s ease
   }
-  .pal-christmas .may-hero-mob-cta:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(20,60,92,.32)}
+  body.pal-christmas .may-home-hero button.may-hero-mob-cta:hover{
+    transform:translateY(-2px);box-shadow:0 13px 28px rgba(20,60,92,.32)}
   /* El hotspot invisible apuntaba al boton quemado en la foto vieja. Con el
      boton de verdad sobra, y encima tapaba clics. */
   .pal-christmas .may-home-hero-hotspot{display:none!important}
@@ -82,7 +84,18 @@
 /* En mobile el bloque de texto ya existia; solo se le da aire porque el titulo
    navideño tiene tres lineas en vez de dos. */
 @media(max-width:760px){
-  .pal-christmas .may-hero-mob{top:50px}
-  .pal-christmas .may-hero-mob-title{font-size:clamp(28px,7.6vw,34px);text-transform:none}
-  .pal-christmas .may-hero-mob-sub{max-width:24ch;margin-top:10px}
+  body.pal-christmas .may-home-hero .may-hero-mob{top:50px}
+  /* OJO con la especificidad: hay reglas `.may-redesign .may-home-hero h1`
+     (2 clases + 1 elemento) hechas para el hero viejo, cuando el titulo venia
+     quemado en la foto. Le ganaban a `.pal-christmas .may-hero-mob-title` y
+     dejaban el titulo en MAYUSCULAS, con nowrap y la bajada en 11,5px.
+     Por eso estos selectores llevan body + el contenedor + el elemento. */
+  body.pal-christmas .may-home-hero h1.may-hero-mob-title{
+    font-size:clamp(28px,7.6vw,34px);text-transform:none;white-space:normal;
+    line-height:1.08;letter-spacing:-.025em
+  }
+  body.pal-christmas .may-home-hero p.may-hero-mob-sub{
+    max-width:24ch;margin-top:10px;font-size:clamp(14px,3.9vw,16px);line-height:1.38
+  }
+  body.pal-christmas .may-home-hero span.may-hero-mob-kicker{white-space:normal}
 }
