@@ -21,7 +21,9 @@
    imagen y su centro cae en (53,6% / 57,1%). Al 152,1% del .logo-wrap el
    circulo mide lo mismo que medía el .logo y queda centrado. */
 .pal-christmas .header .logo{visibility:hidden!important}
-.pal-christmas .header .logo-wrap{position:relative}
+/* El .logo-wrap trae overflow:hidden y recortaba el gorro, que es justamente
+   lo que sobresale arriba y a la izquierda: se veia solo el circulo. */
+.pal-christmas .header .logo-wrap{position:relative;overflow:visible!important}
 .pal-christmas .header .logo-wrap::after{content:'';position:absolute;z-index:12;
   pointer-events:none;user-select:none;
   left:-31.5%;top:-29.6%;width:152.1%;aspect-ratio:430/394;
