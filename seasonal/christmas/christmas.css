@@ -1,0 +1,88 @@
+/* Modo navideño Paladear Distribuidora. Todo aislado bajo .pal-christmas.
+   Diciembre 2026.
+
+   Igual que en la minorista, va ENCENDIDO desde el HTML (clase en el body,
+   este archivo como <link> en el <head>, hero navideño en el <source>): si se
+   encendiera por JS se veria la pagina sin navidad unos 400ms en cada carga.
+   El logo y el regalo son PSEUDO-ELEMENTOS por la misma razon.
+
+   La ambientacion (luces, bolitas, moño, pino) viene DENTRO de la foto: aca no
+   se dibuja ninguna de esas cosas. */
+.pal-christmas .header,
+.pal-christmas .may-home-hero{overflow:visible}
+
+/* ── LOGO CON GORRO ──────────────────────────────────────────────────
+   El .logo del header trae padding + background blanco + box-shadow. El PNG de
+   Juani ya trae su propio contorno, asi que superponerlos daba dos halos. Se
+   esconde el .logo (visibility, no display, para no mover el layout) y queda
+   solo su imagen.
+   Los numeros salen de ajustar un circulo por minimos cuadrados sobre el borde
+   del webp (error medio 0,33px): el circulo ocupa el 65,7% del ancho de la
+   imagen y su centro cae en (53,6% / 57,1%). Al 152,1% del .logo-wrap el
+   circulo mide lo mismo que medía el .logo y queda centrado. */
+.pal-christmas .header .logo{visibility:hidden!important}
+.pal-christmas .header .logo-wrap{position:relative}
+.pal-christmas .header .logo-wrap::after{content:'';position:absolute;z-index:12;
+  pointer-events:none;user-select:none;
+  left:-31.5%;top:-29.6%;width:152.1%;aspect-ratio:430/394;
+  background:url('may-logo-navidad.webp') center/contain no-repeat;
+  filter:drop-shadow(0 7px 12px rgba(10,34,54,.34))}
+
+/* ── REGALO EN LA BARRA DE ABAJO ─────────────────────────────────────
+   Reemplaza el icono de Ofertas. Es el mismo archivo que usa la minorista. */
+.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]{position:relative}
+.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]>img{visibility:hidden}
+.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]::after{content:'';
+  position:absolute;pointer-events:none;user-select:none;
+  width:26px;height:26px;left:50%;transform:translateX(-50%);
+  background:url('regalo-navidad.webp') center/contain no-repeat}
+
+/* ── HERO ────────────────────────────────────────────────────────────
+   El texto del hero (.may-hero-mob) hasta ahora solo se mostraba en mobile:
+   en desktop el titulo venia quemado dentro de la foto. La foto navideña NO
+   trae texto, asi que el mismo bloque pasa a mostrarse tambien en desktop.
+   Los cuatro beneficios no se repiten aca a proposito: ya estan en HTML en la
+   franja «Como comprar», justo debajo del hero. */
+@media(min-width:761px){
+  .pal-christmas .may-hero-mob{
+    display:block;position:absolute;z-index:3;
+    left:max(4vw,30px);top:50%;transform:translateY(-50%);
+    max-width:min(46%,560px);color:#0b3a65;text-align:left
+  }
+  .pal-christmas .may-hero-mob-kicker{
+    display:block;margin-bottom:12px;color:#2d6087;
+    font-size:clamp(12px,1.05vw,14px);font-weight:800;letter-spacing:.22em;text-transform:uppercase
+  }
+  .pal-christmas .may-hero-mob-title{
+    margin:0;color:#0b3a65;font-size:clamp(32px,3.5vw,52px);font-weight:900;
+    line-height:1.04;letter-spacing:-.03em
+  }
+  .pal-christmas .may-hero-mob-sub{
+    max-width:30ch;margin:16px 0 0;color:#1f5178;
+    font-size:clamp(15px,1.25vw,18px);font-weight:500;line-height:1.45
+  }
+  .pal-christmas .may-hero-mob-cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:22px;
+    min-height:52px;padding:0 30px;border:0;border-radius:999px;
+    background:#2f6d99;color:#fff;font:800 16px/1 'Montserrat',sans-serif;
+    box-shadow:0 10px 24px rgba(20,60,92,.28);cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease
+  }
+  .pal-christmas .may-hero-mob-cta:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(20,60,92,.32)}
+  /* El hotspot invisible apuntaba al boton quemado en la foto vieja. Con el
+     boton de verdad sobra, y encima tapaba clics. */
+  .pal-christmas .may-home-hero-hotspot{display:none!important}
+  /* La foto navideña es mas alta (1448x1086) que la vieja (1774x1174): se deja
+     el alto de siempre y se recorta por arriba, donde solo hay cielo. */
+  .pal-christmas.may-redesign .may-home-hero-image .may-home-hero-bg{
+    object-position:center bottom!important
+  }
+}
+
+/* En mobile el bloque de texto ya existia; solo se le da aire porque el titulo
+   navideño tiene tres lineas en vez de dos. */
+@media(max-width:760px){
+  .pal-christmas .may-hero-mob{top:50px}
+  .pal-christmas .may-hero-mob-title{font-size:clamp(28px,7.6vw,34px);text-transform:none}
+  .pal-christmas .may-hero-mob-sub{max-width:24ch;margin-top:10px}
+}
