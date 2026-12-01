@@ -149,7 +149,7 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
    claros": la primera medicion se habia contaminado con la linea vertical que
    separa los dos bloques del banner y el codigo quedaba corrido a la izquierda. */
 .mcod-ban .mcod-chip{left:54.5%;right:17.9%;top:54.8%;bottom:26.2%;
-  font-size:15px;font-size:clamp(12.5px,3.6cqw,27px)}
+  font-size:15px;font-size:clamp(12.5px,3.6cqw,38px)}
 
 /* El aviso de copiado, abajo de la pieza */
 .mcod-aviso{position:absolute;left:50%;bottom:-2.2em;transform:translateX(-50%);
