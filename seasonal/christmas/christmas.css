@@ -113,3 +113,69 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
   }
   body.pal-christmas .may-home-hero span.may-hero-mob-kicker{white-space:normal}
 }
+
+/* ── CODIGO FIESTAS5: popup del inicio + banner ──────────────────────
+   Las dos piezas de Juani traen un recuadro punteado VACIO: el codigo va
+   encima como texto de verdad, no quemado en la imagen. Asi se puede tocar
+   para copiarlo, se lee con lector de pantalla, y cambiarlo no obliga a
+   rehacer el arte.
+   Las posiciones salen de medir el recuadro en cada imagen:
+     popup  x 30,8%→71,8%  y 69,1%→82,8%
+     banner x 52,7%→81,8%  y 54,8%→73,8%
+   El tamano del texto va en `cqw` (ancho del contenedor) para que acompane a
+   la imagen en cualquier pantalla, con un px fijo de respaldo. */
+.mcod{position:relative;display:block;container-type:inline-size}
+.mcod img{display:block;width:100%;height:auto}
+.mcod-chip{position:absolute;display:flex;align-items:center;justify-content:center;
+  gap:.5em;padding:0;margin:0;border:0;background:none;cursor:pointer;
+  color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;
+  letter-spacing:.04em;line-height:1;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s ease}
+.mcod-chip:hover{transform:scale(1.04)}
+.mcod-chip:active{transform:scale(.97)}
+.mcod-chip svg{width:1.05em;height:1.05em;flex-shrink:0;opacity:.9}
+.mcod-chip.copiado{color:#ffe9a8}
+
+/* popup */
+.mcod-pop .mcod-chip{left:30.8%;right:28.2%;top:69.1%;bottom:17.2%;
+  font-size:16px;font-size:clamp(13px,6.2cqw,30px)}
+/* banner */
+.mcod-ban .mcod-chip{left:52.7%;right:18.2%;top:54.8%;bottom:26.2%;
+  font-size:15px;font-size:clamp(11px,3.3cqw,26px)}
+
+/* El aviso de copiado, abajo de la pieza */
+.mcod-aviso{position:absolute;left:50%;bottom:-2.2em;transform:translateX(-50%);
+  font:700 12.5px/1 'Montserrat',sans-serif;color:#1e7a4b;opacity:0;
+  transition:opacity .2s ease;pointer-events:none;white-space:nowrap}
+.mcod-aviso.ver{opacity:1}
+
+/* ── BANNER en el inicio y en Productos ─────────────────────────────── */
+.mcod-ban{width:min(1180px,calc(100% - 32px));margin:22px auto;border-radius:16px;
+  overflow:hidden;box-shadow:0 10px 26px rgba(16,48,74,.16)}
+@media(max-width:760px){.mcod-ban{width:calc(100% - 24px);margin:16px auto;border-radius:14px}}
+
+/* ── POPUP ──────────────────────────────────────────────────────────── */
+.mcodpop{position:fixed;inset:0;z-index:10400;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;padding:22px 18px;
+  background:rgba(8,20,34,.76);
+  backdrop-filter:blur(9px) saturate(.9);-webkit-backdrop-filter:blur(9px) saturate(.9);
+  opacity:0;transition:opacity .28s ease}
+.mcodpop.ver{opacity:1}
+.mcodpop .mcod{width:min(90vw,460px);border-radius:18px;overflow:hidden;
+  box-shadow:0 22px 48px rgba(0,0,0,.5);
+  transform:scale(.94) translateY(8px);transition:transform .34s cubic-bezier(.22,1,.36,1)}
+.mcodpop.ver .mcod{transform:none}
+.mcodpop-ir{border:0;border-radius:999px;cursor:pointer;min-height:50px;padding:0 30px;
+  font:800 15.5px/1 'Montserrat',sans-serif;color:#0d2c47;
+  background:linear-gradient(180deg,#ffffff,#dbe9f3);
+  box-shadow:0 10px 26px rgba(0,0,0,.4);transition:transform .18s ease}
+.mcodpop-ir:hover{transform:translateY(-2px)}
+.mcodpop-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);
+  color:#fff;font:300 26px/1 system-ui,sans-serif;
+  backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.mcodpop-x:hover{background:rgba(255,255,255,.24)}
+@media(prefers-reduced-motion:reduce){
+  .mcodpop,.mcodpop .mcod,.mcod-chip{transition:none}
+}
