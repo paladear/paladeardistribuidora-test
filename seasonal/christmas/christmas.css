@@ -85,7 +85,7 @@
   /* La foto navideña es mas alta (1448x1086) que la vieja (1774x1174): se deja
      el alto de siempre y se recorta por arriba, donde solo hay cielo. */
   .pal-christmas.may-redesign .may-home-hero-image .may-home-hero-bg{
-    object-position:center bottom!important
+    object-position:center bottom!important;transform:none!important
   }
 }
 
