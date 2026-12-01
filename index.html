@@ -1748,7 +1748,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 }
 </style>
 
-<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=5">
+<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=6">
 <script>
 /* Temporada navideña. Va ENCENDIDA en el HTML (clase en el body, CSS en el
    head, fotos de diciembre en el <picture>): asi la pagina se pinta navideña
@@ -10455,5 +10455,117 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
   }
 }
 </style>
+<script>
+/* Codigo FIESTAS5: banner en el inicio y en Productos, y popup la primera vez.
+   El codigo se lee de cupones.json, asi que cambiarlo ahi lo cambia en las dos
+   piezas y en el checkout, sin tocar este archivo. */
+(function(){
+  var CARPETA='seasonal/christmas/';
+  var COPIAR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '+
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+    '<rect x="9" y="9" width="12" height="12" rx="2.2"/>'+
+    '<path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg>';
+
+  function pieza(clase, archivo, codigo){
+    var a=document.createElement('a');
+    a.className='mcod '+clase;
+    a.href='#'; a.setAttribute('role','img');
+    a.setAttribute('aria-label','Usá el código '+codigo+' y ahorrá 5% en todo el sitio');
+    a.innerHTML='<img src="'+CARPETA+archivo+'" alt="" decoding="async">'+
+      '<button type="button" class="mcod-chip">'+
+        '<span>'+codigo+'</span>'+COPIAR+
+      '</button>'+
+      '<span class="mcod-aviso" role="status">¡Código copiado!</span>';
+    a.addEventListener('click',function(e){e.preventDefault();});
+    var chip=a.querySelector('.mcod-chip'), aviso=a.querySelector('.mcod-aviso');
+    chip.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      var listo=function(){
+        chip.classList.add('copiado'); aviso.classList.add('ver');
+        setTimeout(function(){ chip.classList.remove('copiado'); aviso.classList.remove('ver'); },1900);
+      };
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(codigo).then(listo,listo);
+        }else{
+          /* Safari viejo y http: hace falta un campo de verdad para poder copiar. */
+          var t=document.createElement('textarea');
+          t.value=codigo; t.setAttribute('readonly','');
+          t.style.cssText='position:fixed;left:-9999px;top:0';
+          document.body.appendChild(t); t.select();
+          try{document.execCommand('copy');}catch(err){}
+          document.body.removeChild(t); listo();
+        }
+      }catch(err){ listo(); }
+    });
+    return a;
+  }
+
+  function ponerBanners(codigo){
+    /* En el inicio va despues del hero: es lo primero que se ve al bajar.
+       En Productos va arriba de todo, antes del listado. */
+    var hero=document.querySelector('.may-home-hero');
+    if(hero&&!hero.parentNode.querySelector('.mcod-ban-home')){
+      var b1=pieza('mcod-ban mcod-ban-home','may-banner-codigo.webp',codigo);
+      hero.parentNode.insertBefore(b1,hero.nextSibling);
+    }
+    var prods=document.getElementById('mayoristaSection');
+    if(prods&&!prods.querySelector('.mcod-ban-prod')){
+      var b2=pieza('mcod-ban mcod-ban-prod','may-banner-codigo.webp',codigo);
+      prods.insertBefore(b2,prods.firstChild);
+    }
+  }
+
+  function popup(codigo){
+    var CLAVE=(typeof window._LS==='function')?window._LS('pal_popup_codigo_v1'):'pal_popup_codigo_v1';
+    try{ if(localStorage.getItem(CLAVE))return; }catch(e){}
+    if(!document.body.classList.contains('may-home-view'))return;
+    var ov=document.createElement('div');
+    ov.className='mcodpop'; ov.id='mcodpop';
+    ov.appendChild(pieza('mcod-pop','may-popup-codigo.webp',codigo));
+    var ir=document.createElement('button');
+    ir.type='button'; ir.className='mcodpop-ir'; ir.textContent='Ver productos';
+    var x=document.createElement('button');
+    x.type='button'; x.className='mcodpop-x'; x.setAttribute('aria-label','Cerrar'); x.innerHTML='&times;';
+    ov.appendChild(ir); ov.appendChild(x);
+    document.body.appendChild(ov);
+    try{localStorage.setItem(CLAVE,String(Date.now()));}catch(e){}
+
+    function cerrar(){
+      ov.classList.remove('ver');
+      document.removeEventListener('keydown',tecla);
+      setTimeout(function(){ if(ov.parentNode)ov.parentNode.removeChild(ov); },300);
+    }
+    function tecla(e){ if(e.key==='Escape')cerrar(); }
+    x.onclick=cerrar;
+    ir.onclick=function(){ cerrar(); try{ if(typeof mayShowProducts==='function')mayShowProducts(); }catch(e){} };
+    ov.addEventListener('click',function(e){ if(e.target===ov)cerrar(); });
+    document.addEventListener('keydown',tecla);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('ver');});});
+  }
+
+  function arrancar(){
+    if(!document.body.classList.contains('pal-christmas'))return;
+    fetch('cupones.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():{};})
+      .then(function(j){
+        var c=(j&&j.cupones||[]).filter(function(x){return x&&x.activo!==false;})[0];
+        if(!c||!c.codigo)return;
+        var codigo=String(c.codigo).toUpperCase();
+        ponerBanners(codigo);
+        /* Cambiar de vista no recarga la pagina: hay que volver a poner el
+           banner cuando se entra a Productos por primera vez. */
+        document.querySelectorAll('[data-may-view="productos"]').forEach(function(b){
+          b.addEventListener('click',function(){ setTimeout(function(){ponerBanners(codigo);},300); });
+        });
+        var pre=new Image();
+        pre.onload=pre.onerror=function(){ setTimeout(function(){popup(codigo);},250); };
+        pre.src=CARPETA+'may-popup-codigo.webp';
+      }).catch(function(){});
+  }
+  if(document.readyState==='complete')setTimeout(arrancar,180);
+  else window.addEventListener('load',function(){setTimeout(arrancar,180);});
+})();
+</script>
 </body>
 </html>
