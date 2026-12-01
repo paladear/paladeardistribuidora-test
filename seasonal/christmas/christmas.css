@@ -49,7 +49,16 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
    esta, en vez de dibujar un pseudo-elemento encima: asi hereda la caja, el
    tamano y la alineacion exactos del icono original. */
 .pal-christmas .may-mobile-nav-link[data-may-view="productos"]>img{
-  content:url('icono-regalo.svg?v=2');object-fit:contain}
+  content:url('icono-regalo.svg?v=2');object-fit:contain;
+  /* Hay una regla `.may-mobile-bottom-nav img[src*="catalog"]{opacity:.78}` que
+     aclaraba el icono original de catalogo. Como `content` no cambia el atributo
+     src, seguia alcanzando al regalo y lo dejaba mas claro que sus vecinos. */
+  opacity:1!important}
+
+/* El gorro sobresale 20px hacia arriba. En el inicio el logo esta a 26px y entra
+   bien, pero en Productos y las demas vistas esta a 8px y se cortaba contra el
+   borde de la pantalla (arrancaba en y=-12). */
+body.pal-christmas:not(.may-home-view) .header .logo-wrap{top:24px!important}
 
 /* ── HERO ────────────────────────────────────────────────────────────
    El texto del hero (.may-hero-mob) hasta ahora solo se mostraba en mobile:
