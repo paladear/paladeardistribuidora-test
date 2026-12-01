@@ -1748,7 +1748,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 }
 </style>
 
-<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=12">
+<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=13">
 <script>
 /* Temporada navideña. Va ENCENDIDA en el HTML (clase en el body, CSS en el
    head, fotos de diciembre en el <picture>): asi la pagina se pinta navideña
@@ -6922,75 +6922,8 @@ function _avisoCompartir(txt){
 window.compartirTienda = compartirTienda;
 
 
-/* ── CARTEL DE TIENDA DE PRUEBAS ──────────────────────────────────────────────
-   El mismo archivo se publica en la tienda de verdad y en la de pruebas, así que
-   el cartel se decide en el momento, mirando la carpeta. Sin esto, abrir la tester
-   sin querer y creer que es la real terminaba en sustos: precios y productos que
-   no son los que ve el cliente.
-   Va como bloque normal, no fijo: una barra flotante taparía el header y el
-   carrito. Se ve al entrar, que es cuando hace falta, y el título de la pestaña lo
-   dice siempre. */
-(function _carteldePruebas(){
-  if (!/-test(\/|$)/.test(location.pathname)) return;
-  try { document.title = '[PRUEBAS] ' + document.title; } catch(e) {}
-  var real = location.origin + location.pathname.replace('-test/', '/');
-  function _poner(){
-    // En la minorista el cartel ya existía, pero escrito al FINAL del documento y
-    // con position:sticky: pegado ahí abajo, sólo aparecía al llegar al pie de la
-    // página, o sea nunca. Se reusa el que haya y se lo manda arriba de todo.
-    var d = document.getElementById('cartelPruebas');
-    if (!d) { d = document.createElement('div'); d.id = 'cartelPruebas'; }
-    d.innerHTML = '<b>TIENDA DE PRUEBAS</b> — no es la que ven los clientes. ' +
-      '<a href="' + real + '">Ir a la tienda de verdad &rsaquo;</a>';
-    if (d.parentElement !== document.body || document.body.firstChild !== d) {
-      document.body.insertBefore(d, document.body.firstChild);
-    }
-    // Todo con !important y por id: la página tiene reglas que le ganaban al estilo
-    // puesto a mano y el cartel terminaba perdido en el medio del largo de la página.
-    var st = document.createElement('style');
-    st.textContent =
-      '#cartelPruebas{position:fixed!important;top:0!important;left:0!important;right:0!important;' +
-      'width:auto!important;margin:0!important;transform:none!important;' +
-      'z-index:2147483647!important;background:#b3261e!important;color:#fff!important;' +
-      'font:700 13px/1.45 Montserrat,system-ui,sans-serif!important;text-align:center!important;' +
-      'padding:8px 14px!important;letter-spacing:.02em!important;display:block!important;' +
-      'text-transform:none!important;' +
-      'visibility:visible!important;opacity:1!important;pointer-events:auto!important}' +
-      '#cartelPruebas a{color:#fff!important;text-decoration:underline!important;' +
-      'font-weight:800!important;white-space:nowrap}' +
-      '';
-    document.head.appendChild(st);
-    // El header y los paneles que arrancan pegados arriba se bajan lo que mide el
-    // cartel; si no, quedan debajo y no se ve ni el logo. Se mide en vivo porque en
-    // el celular el texto se parte en dos renglones y el alto cambia.
-    function _correr(){
-      var h = Math.ceil(d.getBoundingClientRect().height) || 36;
-      // Sólo se bajan los que de verdad están clavados arriba. Bajar por las dudas a
-      // cualquier cosa que se llame "header" le abría un hueco a la mayorista, que lo
-      // tiene en el flujo normal y ya se corre solo con el padding del body.
-      var sel = ['.header','.compact-header','.cart-panel','.cats-dropdown-panel',
-                 '.may-header','.may-cats-panel'];
-      var mover = [];
-      sel.forEach(function(q){
-        document.querySelectorAll(q).forEach(function(e){
-          var s = getComputedStyle(e);
-          if ((s.position === 'fixed' || s.position === 'absolute') && s.top === '0px') mover.push(q);
-        });
-      });
-      st.textContent = st.textContent.replace(/\/\*empuje\*\/[\s\S]*$/, '') +
-        '/*empuje*/body{padding-top:' + h + 'px!important}' +
-        // Lo pegado (la barra de filtro) también arranca debajo del cartel: el padding
-        // del body mueve el flujo pero no a un position:sticky.
-        ':root{--pegado-top:' + h + 'px}' +
-        (mover.length ? [...new Set(mover)].join(',') + '{top:' + h + 'px!important}' : '');
-    }
-    _correr();
-    window.addEventListener('resize', _correr);
-    setTimeout(_correr, 600);
-  }
-  if (document.body) _poner();
-  else document.addEventListener('DOMContentLoaded', _poner);
-})();
+/* El cartel de "tienda de pruebas" se quito: la URL ya lo dice. */
+
 
 function _doSearchMay(val) {
   searchTermMay = val.trim();
