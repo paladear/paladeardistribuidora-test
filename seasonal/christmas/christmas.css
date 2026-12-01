@@ -136,12 +136,15 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
 .mcod-chip svg{width:1.05em;height:1.05em;flex-shrink:0;opacity:.9}
 .mcod-chip.copiado{color:#ffe9a8}
 
-/* popup */
-.mcod-pop .mcod-chip{left:30.8%;right:28.2%;top:69.1%;bottom:17.2%;
-  font-size:16px;font-size:clamp(13px,6.2cqw,30px)}
-/* banner */
+/* popup — al popup se le recorto el marco claro que traia (109px a los lados)
+   y las esquinas redondeadas quedaron transparentes, asi que ya no se ve
+   ningun borde blanco. Recortada la imagen, el recuadro quedo en otra
+   posicion y mas grande: pasa de ocupar el 41% del ancho al 48,3%. */
+.mcod-pop .mcod-chip{left:27.4%;right:24.3%;top:74%;bottom:9.3%;
+  font-size:18px;font-size:clamp(15px,6.3cqw,32px)}
+/* banner — sin marco: el azul llega hasta el borde. */
 .mcod-ban .mcod-chip{left:52.7%;right:18.2%;top:54.8%;bottom:26.2%;
-  font-size:15px;font-size:clamp(11px,3.3cqw,26px)}
+  font-size:15px;font-size:clamp(12px,3.6cqw,28px)}
 
 /* El aviso de copiado, abajo de la pieza */
 .mcod-aviso{position:absolute;left:50%;bottom:-2.2em;transform:translateX(-50%);
@@ -161,8 +164,8 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
   backdrop-filter:blur(9px) saturate(.9);-webkit-backdrop-filter:blur(9px) saturate(.9);
   opacity:0;transition:opacity .28s ease}
 .mcodpop.ver{opacity:1}
-.mcodpop .mcod{width:min(90vw,460px);border-radius:18px;overflow:hidden;
-  box-shadow:0 22px 48px rgba(0,0,0,.5);
+.mcodpop .mcod{width:min(90vw,460px);
+  filter:drop-shadow(0 22px 40px rgba(0,0,0,.55));
   transform:scale(.94) translateY(8px);transition:transform .34s cubic-bezier(.22,1,.36,1)}
 .mcodpop.ver .mcod{transform:none}
 .mcodpop-ir{border:0;border-radius:999px;cursor:pointer;min-height:50px;padding:0 30px;
