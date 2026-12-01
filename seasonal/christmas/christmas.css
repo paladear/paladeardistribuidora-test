@@ -128,19 +128,21 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
 .mcod img{display:block;width:100%;height:auto}
 .mcod-chip{position:absolute;display:flex;align-items:center;justify-content:center;
   gap:.5em;padding:0;margin:0;border:0;background:none;cursor:pointer;
-  color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;
+  /* El interior del recuadro punteado es #ddeefb, casi blanco: en blanco el
+     codigo no se leia. Va en el azul oscuro del sitio. */
+  color:#123f67;font-family:'Montserrat',sans-serif;font-weight:800;
   letter-spacing:.04em;line-height:1;white-space:nowrap;
   -webkit-tap-highlight-color:transparent;transition:transform .16s ease}
 .mcod-chip:hover{transform:scale(1.04)}
 .mcod-chip:active{transform:scale(.97)}
 .mcod-chip svg{width:1.05em;height:1.05em;flex-shrink:0;opacity:.9}
-.mcod-chip.copiado{color:#ffe9a8}
+.mcod-chip.copiado{color:#146b45}
 
 /* popup — al popup se le recorto el marco claro que traia (109px a los lados)
    y las esquinas redondeadas quedaron transparentes, asi que ya no se ve
    ningun borde blanco. Recortada la imagen, el recuadro quedo en otra
    posicion y mas grande: pasa de ocupar el 41% del ancho al 48,3%. */
-.mcod-pop .mcod-chip{left:27.4%;right:24.3%;top:74%;bottom:9.3%;
+.mcod-pop .mcod-chip{left:27.4%;right:24.3%;top:74.8%;bottom:8.4%;
   font-size:18px;font-size:clamp(15px,6.3cqw,32px)}
 /* banner — sin marco: el azul llega hasta el borde. */
 .mcod-ban .mcod-chip{left:52.7%;right:18.2%;top:54.8%;bottom:26.2%;
@@ -165,7 +167,11 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
   opacity:0;transition:opacity .28s ease}
 .mcodpop.ver{opacity:1}
 .mcodpop .mcod{width:min(90vw,460px);
-  filter:drop-shadow(0 22px 40px rgba(0,0,0,.55));
+  /* La imagen va recortada al azul pleno (sin el marco claro ni la sombra que
+     traia); el redondeo de la tarjeta, medido en 3,58% del ancho, lo repone
+     el CSS. */
+  border-radius:3.6cqw;overflow:hidden;
+  box-shadow:0 22px 44px rgba(0,0,0,.52);
   transform:scale(.94) translateY(8px);transition:transform .34s cubic-bezier(.22,1,.36,1)}
 .mcodpop.ver .mcod{transform:none}
 .mcodpop-ir{border:0;border-radius:999px;cursor:pointer;min-height:50px;padding:0 30px;
