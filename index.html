@@ -1748,7 +1748,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 }
 </style>
 
-<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=7">
+<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=8">
 <script>
 /* Temporada navideña. Va ENCENDIDA en el HTML (clase en el body, CSS en el
    head, fotos de diciembre en el <picture>): asi la pagina se pinta navideña
@@ -10471,7 +10471,7 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
     a.className='mcod '+clase;
     a.href='#'; a.setAttribute('role','img');
     a.setAttribute('aria-label','Usá el código '+codigo+' y ahorrá 5% en todo el sitio');
-    a.innerHTML='<img src="'+CARPETA+archivo+'?v=2" alt="" decoding="async">'+
+    a.innerHTML='<img src="'+CARPETA+archivo+'?v=3" alt="" decoding="async">'+
       '<button type="button" class="mcod-chip">'+
         '<span>'+codigo+'</span>'+COPIAR+
       '</button>'+
@@ -10560,7 +10560,7 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
         });
         var pre=new Image();
         pre.onload=pre.onerror=function(){ setTimeout(function(){popup(codigo);},250); };
-        pre.src=CARPETA+'may-popup-codigo.webp?v=2';
+        pre.src=CARPETA+'may-popup-codigo.webp?v=3';
       }).catch(function(){});
   }
   if(document.readyState==='complete')setTimeout(arrancar,180);
