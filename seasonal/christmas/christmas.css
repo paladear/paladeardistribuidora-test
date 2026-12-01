@@ -170,7 +170,9 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
 @media(min-width:761px){
   .mcod-ban{width:min(1120px,calc(100% - 56px));margin:28px auto;
     border-radius:18px;
-    box-shadow:0 0 0 2px rgba(214,170,88,.55), 0 16px 36px rgba(16,48,74,.20)}
+    /* El marco va del mismo azul de la pieza (#073c7c, su color dominante):
+       el dorado desentonaba con el celeste del fondo. */
+    box-shadow:0 0 0 3px #073c7c, 0 16px 36px rgba(16,48,74,.22)}
 }
 
 /* ── POPUP ──────────────────────────────────────────────────────────── */
