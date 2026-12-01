@@ -1748,7 +1748,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 }
 </style>
 
-<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=11">
+<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=12">
 <script>
 /* Temporada navideña. Va ENCENDIDA en el HTML (clase en el body, CSS en el
    head, fotos de diciembre en el <picture>): asi la pagina se pinta navideña
@@ -10509,11 +10509,9 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
       var b1=pieza('mcod-ban mcod-ban-home','may-banner-codigo.webp',codigo);
       hero.parentNode.insertBefore(b1,hero.nextSibling);
     }
-    var prods=document.getElementById('mayoristaSection');
-    if(prods&&!prods.querySelector('.mcod-ban-prod')){
-      var b2=pieza('mcod-ban mcod-ban-prod','may-banner-codigo.webp',codigo);
-      prods.insertBefore(b2,prods.firstChild);
-    }
+    /* No hace falta un segundo banner en Productos: el de arriba queda a nivel
+       del body y se sigue viendo al cambiar de vista. Antes se insertaba otro
+       dentro de #mayoristaSection y aparecian los dos. */
   }
 
   function popup(codigo){
@@ -10553,11 +10551,7 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
         if(!c||!c.codigo)return;
         var codigo=String(c.codigo).toUpperCase();
         ponerBanners(codigo);
-        /* Cambiar de vista no recarga la pagina: hay que volver a poner el
-           banner cuando se entra a Productos por primera vez. */
-        document.querySelectorAll('[data-may-view="productos"]').forEach(function(b){
-          b.addEventListener('click',function(){ setTimeout(function(){ponerBanners(codigo);},300); });
-        });
+
         var pre=new Image();
         pre.onload=pre.onerror=function(){ setTimeout(function(){popup(codigo);},250); };
         pre.src=CARPETA+'may-popup-codigo.webp?v=3';
