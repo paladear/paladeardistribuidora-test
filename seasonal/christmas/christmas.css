@@ -34,16 +34,22 @@
   background:url('may-logo-navidad.webp') center/contain no-repeat;
   filter:drop-shadow(0 7px 12px rgba(10,34,54,.34))}
 
-/* ── REGALO EN LA BARRA DE ABAJO ─────────────────────────────────────
-   Reemplaza el icono de Ofertas. Es el mismo archivo que usa la minorista. */
-.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]{position:relative}
-.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]>img{visibility:hidden}
-/* Mismo tamaño (27px) y mismos azules (#2f668e / #79a9c8) que los otros
-   iconos de la barra. La foto del regalo desentonaba: era la unica a color. */
-.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"]::after{content:'';
-  position:absolute;pointer-events:none;user-select:none;
-  width:27px;height:27px;left:50%;transform:translateX(-50%);
-  background:url('icono-regalo.svg') center/contain no-repeat}
+/* ── DICIEMBRE SIN OFERTAS ───────────────────────────────────────────
+   Igual que en la minorista: este mes no hay ofertas, asi que se esconden las
+   dos entradas a esa seccion. */
+.pal-christmas .may-mobile-nav-link[data-may-view="ofertas"],
+.pal-christmas .hd-nav-link[data-may-view="ofertas"]{display:none!important}
+/* La barra es un grid de 5 columnas fijas: sin Ofertas quedaba la quinta vacia
+   y un hueco a la derecha. Con 4 botones, 4 columnas. */
+body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* ── REGALO EN EL BOTON PRODUCTOS ────────────────────────────────────
+   El mismo archivo que la minorista, en los azules del set (#29547c / #517d9c,
+   los de Home, Productos y Mi cuenta). Se cambia el `content` del <img> que ya
+   esta, en vez de dibujar un pseudo-elemento encima: asi hereda la caja, el
+   tamano y la alineacion exactos del icono original. */
+.pal-christmas .may-mobile-nav-link[data-may-view="productos"]>img{
+  content:url('icono-regalo.svg?v=2');object-fit:contain}
 
 /* ── HERO ────────────────────────────────────────────────────────────
    El texto del hero (.may-hero-mob) hasta ahora solo se mostraba en mobile:
