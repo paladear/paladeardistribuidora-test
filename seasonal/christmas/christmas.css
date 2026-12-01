@@ -145,8 +145,11 @@ body.pal-christmas .may-mobile-bottom-nav{grid-template-columns:repeat(4,minmax(
 .mcod-pop .mcod-chip{left:27.4%;right:24.3%;top:74.8%;bottom:8.4%;
   font-size:18px;font-size:clamp(15px,6.3cqw,32px)}
 /* banner — sin marco: el azul llega hasta el borde. */
-.mcod-ban .mcod-chip{left:52.7%;right:18.2%;top:54.8%;bottom:26.2%;
-  font-size:15px;font-size:clamp(13px,3.8cqw,28px)}
+/* Medido sobre el relleno real del recuadro (#ddeefb), no sobre "pixeles
+   claros": la primera medicion se habia contaminado con la linea vertical que
+   separa los dos bloques del banner y el codigo quedaba corrido a la izquierda. */
+.mcod-ban .mcod-chip{left:54.5%;right:17.9%;top:54.8%;bottom:26.2%;
+  font-size:15px;font-size:clamp(12.5px,3.6cqw,27px)}
 
 /* El aviso de copiado, abajo de la pieza */
 .mcod-aviso{position:absolute;left:50%;bottom:-2.2em;transform:translateX(-50%);
