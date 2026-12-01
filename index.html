@@ -10443,5 +10443,17 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
   }
 }
 </style>
+<style id="logo-productos-sobresaliente">
+/* En Productos mobile conserva el mismo gesto de la minorista: el logo
+   mantiene su círculo completo y sobresale apenas por debajo del header. */
+@media (max-width:760px){
+  body.may-redesign.may-products-view .header .logo-wrap{
+    position:absolute;left:8px;top:8px;width:68px;height:68px;margin:0
+  }
+  body.may-redesign.may-products-view .header-inner{
+    grid-template-columns:76px minmax(0,1fr) 42px
+  }
+}
+</style>
 </body>
 </html>
