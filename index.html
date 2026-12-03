@@ -63,7 +63,7 @@ html.pal-first-paint body>#loadingOverlay{visibility:visible!important}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Paladear Distribuidora - Venta mayorista en Mendoza">
-<meta property="business:contact_data:street_address" content="Ruta Provincial 50 Nº 13080, KM 8">
+<meta property="business:contact_data:street_address" content="RP50 13080, km 8">
 <meta property="business:contact_data:locality" content="Guaymallén">
 <meta property="business:contact_data:region" content="Mendoza">
 <meta property="business:contact_data:country_name" content="Argentina">
@@ -93,16 +93,11 @@ html.pal-first-paint body>#loadingOverlay{visibility:visible!important}
   "paymentAccepted": "Efectivo, Tarjeta de débito, Tarjeta de crédito, Transferencia",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Ruta Provincial 50 Nº 13080, KM 8",
+    "streetAddress": "RP50 13080, km 8",
     "addressLocality": "Guaymallén",
     "addressRegion": "Mendoza",
     "postalCode": "5522",
     "addressCountry": "AR"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": -32.9479252,
-    "longitude": -68.7159577
   },
   "openingHoursSpecification": [
     {
@@ -137,6 +132,12 @@ html.pal-first-paint body>#loadingOverlay{visibility:visible!important}
     "https://maps.app.goo.gl/MXySPy9mbBFm8oVaA",
     "https://www.instagram.com/paladear.distribuidora"
   ],
+  "hasMap": "https://maps.app.goo.gl/MXySPy9mbBFm8oVaA",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": -32.9479167,
+    "longitude": -68.7159722
+  },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Productos Paladear",
@@ -975,6 +976,14 @@ a.sin-stock-btn{background:#1f9d55!important;display:block;text-align:center;tex
     /* Empuja el contenido debajo del header sticky */
     padding-top:calc(var(--header-h, 80px) + 56px + 12px);
   }
+  /* El overlay se lleva al body al abrirse: estas reglas quedan como red de
+     seguridad para que nunca herede el scroll o el stacking del catálogo. */
+  body.may-search-portal #maySearchResults.active{
+    position:fixed!important;inset:68px 0 0!important;margin:0!important;
+    width:100vw!important;max-width:none!important;z-index:10050!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    padding:14px 12px calc(92px + env(safe-area-inset-bottom))!important;
+  }
 }
 
 /* ── BOTÓN VOLVER ARRIBA ── */
@@ -1754,7 +1763,9 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 }
 </style>
 
-<link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=22">
+<!-- Navidad en pausa (02-12-2026): para prenderla, volver a poner aca
+     <link id="palXmasCss" rel="stylesheet" href="seasonal/christmas/christmas.css?v=22">
+     y la clase pal-christmas en el body, el hero y los textos navidenos. -->
 <script>
 /* Temporada navideña. Va ENCENDIDA en el HTML (clase en el body, CSS en el
    head, fotos de diciembre en el <picture>): asi la pagina se pinta navideña
@@ -1793,7 +1804,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 })();
 </script>
 </head>
-<body class="may-redesign may-home-view pal-christmas">
+<body class="may-redesign may-home-view">
 
 <div id="loadingOverlay">
   <div class="loader-bubbles" aria-hidden="true">
@@ -1912,7 +1923,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
         <div class="hdrop-title"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6M12 7h.01"/></svg> Información</div>
         <div class="hdrop-row"><span class="ic"><svg viewBox="0 0 24 24" width="15" height="15" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.006 22l4.984-1.307A9.961 9.961 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25a8.24 8.24 0 01-4.258-1.178l-.306-.181-3.157.828.844-3.07-.2-.319A8.25 8.25 0 1112 20.25z"/></svg></span><div><strong>Contacto</strong>+549 261 565 2251</div></div>
         <div class="hdrop-row"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Horario</strong>Lunes a Viernes · 08:00 a 16:00 hs<br>Sábados · 08:00 a 13:00 hs</div></div>
-        <div class="hdrop-row"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong>Depósito mayorista</strong>Ruta Provincial 50 Nº 13080, KM 8 — Guaymallén, Mendoza · <a href="https://maps.app.goo.gl/MXySPy9mbBFm8oVaA" target="_blank" rel="noopener noreferrer" style="color:var(--azul);font-weight:600;text-decoration:underline">Ver en mapa</a></div></div>
+        <div class="hdrop-row"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong>Depósito mayorista</strong>RP50 13080, km 8 — Guaymallén, Mendoza · <a href="https://maps.app.goo.gl/MXySPy9mbBFm8oVaA" target="_blank" rel="noopener noreferrer" style="color:var(--azul);font-weight:600;text-decoration:underline">Ver en mapa</a></div></div>
         <div class="hdrop-row"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4-8-4Z"/><path d="M4 7v10l8 4 8-4V7M12 11v10"/></svg></span><div><strong>Condición de venta</strong>Venta <b>únicamente por bulto cerrado</b>.<br>Mínimo de referencia de $150.000 <b>solo en tu primer pedido</b>. Podés enviarlo igualmente para su confirmación.</div></div>
         <div class="hdrop-row"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></span><div><strong>Envíos</strong>Consultá por nuestros canales de venta al por mayor</div></div>
         <button class="hdrop-cta min-cta" onclick="closeAllHdrops();window.open('https://wa.me/5492615652251','_blank')"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.84 9.84 0 0 0-8.5 14.8L2 22l5.34-1.5A9.92 9.92 0 1 0 12.04 2Zm0 17.97a8 8 0 0 1-4.08-1.12l-.29-.17-3.17.89.9-3.09-.19-.31a7.88 7.88 0 1 1 6.83 3.8Z"/></svg> Contactar por WhatsApp</button>
@@ -1973,15 +1984,15 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
 <!-- Home mayorista: primera etapa del rediseño. El resto del home se suma después. -->
 <section class="may-home-hero may-home-hero-image" id="mayHomeHero" aria-label="Venta mayorista Paladear: más sabores, más oportunidades">
   <picture class="may-home-hero-media">
-    <source media="(max-width:760px)" srcset="seasonal/christmas/may-hero-navidad-mobile-v2.webp" data-pal-original="hero-may-mobile-v2.jpg">
-    <img class="may-home-hero-bg" src="seasonal/christmas/may-hero-navidad-desktop-v2.webp" width="1774" height="887" data-pal-original="HEROMAYORISTA1.webp" alt="Cajas de regalo de Paladear Distribuidora junto a un árbol de Navidad. Venta mayorista por bulto cerrado.">
+    <source media="(max-width:760px)" srcset="hero-may-mobile-v2.jpg">
+    <img class="may-home-hero-bg" src="HEROMAYORISTA1.webp" width="1600" height="800" alt="Venta mayorista Paladear. Más sabores, más oportunidades. Productos saludables y de calidad por bulto cerrado para tu negocio.">
   </picture>
   <!-- En mobile el titulo va como texto de verdad (antes venia quemado en la
        imagen y quedaba ilegible). En desktop sigue la imagen con su texto. -->
   <div class="may-hero-mob" aria-hidden="false">
     <span class="may-hero-mob-kicker">Venta mayorista</span>
-    <h1 class="may-hero-mob-title" data-pal-original="Más sabores,&lt;br&gt;más oportunidades">Esta Navidad,<br>surtí tu negocio<br>con lo mejor</h1>
-    <p class="may-hero-mob-sub" data-pal-original="Productos saludables y de calidad, por bulto cerrado, para tu negocio.">Productos saludables y de calidad, por bulto cerrado.</p>
+    <h1 class="may-hero-mob-title">Más sabores,<br>más oportunidades</h1>
+    <p class="may-hero-mob-sub">Productos saludables y de calidad, por bulto cerrado, para tu negocio.</p>
     <button type="button" class="may-hero-mob-cta" onclick="mayShowProducts()">Ver productos <span aria-hidden="true">&rarr;</span></button>
   </div>
   <button type="button" class="may-home-hero-hotspot" onclick="mayShowProducts()" aria-label="Ver productos mayoristas"></button>
@@ -2031,26 +2042,39 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
   </section>
 
   <section class="may-home-band may-home-band-banners" aria-label="Información mayorista">
-    <div class="may-home-shell may-home-banners-grid">
-      <figure class="may-home-reference-banner may-home-reference-banner-info">
-        <img src="banner-compra-mayorista.webp" width="877" height="516" loading="lazy" decoding="async" alt="Compra mayorista simple y rápida: primer pedido mínimo de $150.000 y compras siguientes sin mínimo, siempre por bulto cerrado.">
-      </figure>
-      <a class="may-home-reference-banner may-home-reference-banner-list" href="catalogo.html" aria-label="Abrir la lista mayorista completa">
-        <img src="banner-lista-mayorista.webp" width="877" height="484" loading="lazy" decoding="async" alt="Lista mayorista con todos los precios por unidad y por bulto.">
-      </a>
-    </div>
-  </section>
+    <div class="may-home-shell may-home-promo-stack">
+      <article class="may-home-promo may-home-promo-buy" aria-labelledby="mayHomeBuyTitle">
+        <img src="home-banner-compra-v2.webp" width="1036" height="476" loading="lazy" decoding="async" alt="Cajas cerradas de Paladear Distribuidora">
+        <div class="may-home-promo-copy">
+          <span class="may-home-promo-kicker">Compra mayorista</span>
+          <h2 id="mayHomeBuyTitle">Comprá por mayor,<br>simple y rápido</h2>
+          <p>Precios mayoristas por bulto cerrado.</p>
+          <div class="may-home-buy-facts" aria-label="Condiciones del pedido mayorista">
+            <span><img src="may-icon-cart-filled.png" alt="" aria-hidden="true"><span><b>1.ª compra</b>$150.000 mínimo</span></span>
+            <span><img src="may-icon-box-filled.png" alt="" aria-hidden="true"><span><b>Luego</b>Sin mínimo</span></span>
+          </div>
+        </div>
+      </article>
 
-  <section class="may-home-growth" aria-labelledby="mayHomeGrowthTitle">
-    <img src="home-crecer-mayorista.webp" width="1920" height="640" alt="Depósito Paladear preparado para abastecer comercios" loading="lazy">
-    <div class="may-home-growth-shade" aria-hidden="true"></div>
-    <div class="may-home-shell may-home-growth-content">
-      <div>
-        <span>Distribución para comercios</span>
-        <h2 id="mayHomeGrowthTitle">Hacemos crecer tu negocio</h2>
-        <p>Alimentación saludable, precios mayoristas y la confianza de siempre.</p>
-      </div>
-      <a href="https://wa.me/5492615652251" target="_blank" rel="noopener noreferrer">Contactar a un asesor <span aria-hidden="true">→</span></a>
+      <a class="may-home-promo may-home-promo-list" href="catalogo.html" aria-labelledby="mayHomeListTitle">
+        <img src="home-banner-lista-v2.webp" width="1036" height="414" loading="lazy" decoding="async" alt="Lista de precios mayorista de Paladear">
+        <div class="may-home-promo-copy">
+          <span class="may-home-promo-kicker">Lista mayorista</span>
+          <h2 id="mayHomeListTitle">Todos los precios,<br>en una sola hoja</h2>
+          <p>Consultá todos los productos con su precio por unidad y por bulto.</p>
+          <span class="may-home-promo-cta">Ver la lista completa <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <a class="may-home-promo may-home-promo-growth" href="https://wa.me/5492615652251" target="_blank" rel="noopener noreferrer" aria-labelledby="mayHomeGrowthTitle">
+        <img src="home-banner-crecer-v2.webp" width="1036" height="421" loading="lazy" decoding="async" alt="Cajas de Paladear listas para abastecer comercios">
+        <div class="may-home-promo-copy">
+          <span class="may-home-promo-kicker">Distribución para comercios</span>
+          <h2 id="mayHomeGrowthTitle">Hacemos crecer<br>tu negocio</h2>
+          <p>Alimentación saludable, precios mayoristas y la confianza de siempre.</p>
+          <span class="may-home-promo-cta may-home-promo-cta-blue">Contactar a un asesor <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
     </div>
   </section>
 </main>
@@ -2063,7 +2087,7 @@ html.android-ui .tutb-rmay .tutb-pill{background:#b86f61}
     </div>
     <div class="may-home-footer-col">
       <strong>Depósito mayorista</strong>
-      <a href="https://maps.app.goo.gl/MXySPy9mbBFm8oVaA" target="_blank" rel="noopener noreferrer">Ruta Provincial 50 Nº 13080, KM 8<br>Guaymallén, Mendoza</a>
+      <a href="https://maps.app.goo.gl/MXySPy9mbBFm8oVaA" target="_blank" rel="noopener noreferrer">RP50 13080, km 8<br>Guaymallén, Mendoza</a>
     </div>
     <div class="may-home-footer-col">
       <strong>Horarios</strong>
@@ -2424,6 +2448,9 @@ const MAY_CATEGORY_ASSETS=Object.freeze({
   tomate:'cat-home-tomate.webp',vinos:'cat-home-vinos.webp',home:'cat-home-home.webp'
 });
 function _mayCatAsset(id){return MAY_CATEGORY_ASSETS[id]||'cat-home-home.webp';}
+/* El Home comparte el sistema fotografico editorial de la minorista. Se
+   mantiene separado del asset circular usado como respaldo en Productos. */
+function _mayHomeCatAsset(id){return 'cat-v3-'+String(id||'home')+'.webp';}
 let CATS=[],PRODS=[],searchTerm='',activeCatId=null,miniCartTimer=null;
 // Mapa de productos minoristas por productId (se construye bajo demanda).
 // IMPORTANTE: declarado acá arriba —y no más abajo— porque sincronizarDesdeSheets()
@@ -3762,15 +3789,15 @@ function responderChat(msg){
   if(/minorista.*horario|horario.*minorista|contacto.*minorista|minorista.*contacto|venta minorista/.test(t))
     return '🛒 Venta minorista\n\nSi comprás para uso personal (sin mínimo de compra), visitá nuestra tienda minorista:\n<a href="https://paladear.com.ar" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:var(--azul);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px">🛒 Ir a la Tienda →</a>';
   if(/envio|enviar|delivery|despacho|mando|mandar|entrega|reparto/.test(t))
-    return '🚚 Envíos\n\nCoordinamos envíos de pedidos mayoristas a todo el país.\n\nTambién podés retirar sin costo en nuestro depósito:\nRuta Provincial 50 Nº 13080, KM 8 — Guaymallén.\n\nConsultanos por WhatsApp para coordinar el envío de tu pedido.';
+    return '🚚 Envíos\n\nCoordinamos envíos de pedidos mayoristas a todo el país.\n\nTambién podés retirar sin costo en nuestro depósito:\nRP50 13080, km 8 — Guaymallén.\n\nConsultanos por WhatsApp para coordinar el envío de tu pedido.';
   if(/metodo.*pago|medio.*pago|como.*pagar|abonar|pagar|transferencia|efectivo|tarjeta|mercado.*pago|mp|qr/.test(t)||t==='¿qué métodos de pago aceptan?')
     return '💳 Métodos de pago\n\n📍 En el local:\n• Efectivo (5% de descuento)\n• Tarjetas de crédito y débito\n• Mercado Pago o MODO\n\n🚚 Envíos a domicilio:\n• Transferencia bancaria (pedinos el ALIAS)\n• Tarjeta de crédito/débito via link de Mercado Pago\n\nEl descuento en efectivo se aplica sobre el total del pedido.';
   if(/horario|hora|abren|abrir|cuando|dias|abre|cierra/.test(t))
-    return '🕗 Horarios de atención mayorista:\n\nLunes a Viernes · 08:00 a 16:00 hs\nSábados · 08:00 a 13:00 hs\n\n📍 Depósito: Ruta Provincial 50 Nº 13080, KM 8 — Guaymallén\n\nTambién podés hacer tu pedido online las 24hs por este catálogo.';
+    return '🕗 Horarios de atención mayorista:\n\nLunes a Viernes · 08:00 a 16:00 hs\nSábados · 08:00 a 13:00 hs\n\n📍 Depósito: RP50 13080, km 8 — Guaymallén\n\nTambién podés hacer tu pedido online las 24hs por este catálogo.';
   if(/direccion|ubicacion|donde|local|tienda|lugar|mapa/.test(t))
-    return '📍 Depósito mayorista:\n\nRuta Provincial 50 Nº 13080, KM 8 — Guaymallén, Mendoza.\nLunes a Viernes de 08:00 a 16:00 hs · Sábados de 08:00 a 13:00 hs.\n<a href="https://maps.app.goo.gl/MXySPy9mbBFm8oVaA" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:var(--azul);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px">📍 Ver en mapa</a>';
+    return '📍 Depósito mayorista:\n\nRP50 13080, km 8 — Guaymallén, Mendoza.\nLunes a Viernes de 08:00 a 16:00 hs · Sábados de 08:00 a 13:00 hs.\n<a href="https://maps.app.goo.gl/MXySPy9mbBFm8oVaA" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:var(--azul);color:#fff;padding:9px 16px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px">📍 Ver en mapa</a>';
   if(/mayorista|mayor|precio mayor|lista mayor|lista 2|150000|250\.000/.test(t))
-    return '📦 Lista Mayorista\n\nPrecios especiales para compras en volumen.\nLa venta es ÚNICAMENTE por bulto cerrado.\n\n🛒 Tu primer pedido tiene un mínimo de $150.000.\n✨ A partir del segundo pedido, comprás SIN MÍNIMO.\n\n🕗 Horario: Lunes a Viernes · 08:00 a 16:00 hs · Sábados · 08:00 a 13:00 hs\n\n📍 Depósito: Ruta Provincial 50 Nº 13080, KM 8 — Guaymallén.\n\n📞 Contacto: +549 261 565 2251';
+    return '📦 Lista Mayorista\n\nPrecios especiales para compras en volumen.\nLa venta es ÚNICAMENTE por bulto cerrado.\n\n🛒 Tu primer pedido tiene un mínimo de $150.000.\n✨ A partir del segundo pedido, comprás SIN MÍNIMO.\n\n🕗 Horario: Lunes a Viernes · 08:00 a 16:00 hs · Sábados · 08:00 a 13:00 hs\n\n📍 Depósito: RP50 13080, km 8 — Guaymallén.\n\n📞 Contacto: +549 261 565 2251';
   if(/precio|cuanto.*cuesta|valor|kilo|kg|como.*se.*expresa|descuento|80000|80\.000/.test(t))
     return '💰 Precios mayoristas\n\nLos precios son por bulto cerrado, con valores especiales para revendedores. La venta es únicamente por bulto cerrado.\n\n🛒 Tu primer pedido tiene un mínimo de $150.000.\n✨ A partir del segundo, comprás sin mínimo.\n\nEn las tarjetas vas a ver el precio del bulto y también el precio por unidad, para comparar más fácil.';
   if(/pedido|como comprar|como pedir|comprar|hacer pedido|proceso|paso a paso/.test(t))
@@ -3820,7 +3847,7 @@ function responderChat(msg){
   if(/vegano|vegana|plant based/.test(t))
     return 'Muchos de nuestros productos son aptos para veganos 🌱\nFrutos secos, semillas, harinas, legumbres, especias y más. Si querés saber sobre un producto específico, consultanos.';
   if(/retiro|retirar|buscar|paso a buscar/.test(t))
-    return 'Podés retirar tu pedido sin problema 🏠\n\nDepósito mayorista: Ruta Provincial 50 Nº 13080, KM 8 — Guaymallén.\nLunes a Viernes de 08:00 a 16:00 hs · Sábados de 08:00 a 13:00 hs.';
+    return 'Podés retirar tu pedido sin problema 🏠\n\nDepósito mayorista: RP50 13080, km 8 — Guaymallén.\nLunes a Viernes de 08:00 a 16:00 hs · Sábados de 08:00 a 13:00 hs.';
   if(/^(hola|buen|buenas|saludos|hey|hi|buenos dias|buenas tardes|buenas noches)/.test(t))
     return '¡Hola! 👋 Bienvenido a Paladear Mercado de Sabores.\n¿En qué te puedo ayudar?';
   if(/gracias|muchas gracias|genial|perfecto|excelente|ok gracias/.test(t))
@@ -5508,7 +5535,7 @@ const _mayHomeCatPreloads=new Map();
 function _preloadMayHomeCategoryImages(cats){
   const warm=function(){
     cats.forEach(function(cat){
-      const src=_mayCatAsset(cat.id);
+      const src=_mayHomeCatAsset(cat.id);
       if(_mayHomeCatPreloads.has(src))return;
       const img=new Image();
       img.decoding='async';
@@ -5582,26 +5609,22 @@ function renderMayHomeCategories(){
   const track=document.getElementById('mayHomeCatsTrack');
   if(!track||!CATS_MAY.length)return;
   const cats=[...CATS_MAY].sort((a,b)=>a.n.localeCompare(b.n,'es',{sensitivity:'base'}));
-  const pageSize=window.innerWidth<=760?4:8;
+  const pageSize=window.innerWidth<=760?4:6;
   const pages=[];
   for(let i=0;i<cats.length;i+=pageSize)pages.push(cats.slice(i,i+pageSize));
   track.innerHTML=pages.map((page,pageIndex)=>`<div class="may-home-cat-page" data-may-cat-page="${pageIndex}" role="group" aria-label="Página ${pageIndex+1} de categorías">
     ${page.map(cat=>`<button type="button" class="may-home-cat" aria-label="${_escHtml(cat.n)}" onclick="mayChooseHeaderCat('${cat.id}')">
-      <img src="${_mayCatAsset(cat.id)}" width="512" height="512" alt="" loading="${pageIndex<2?'eager':'lazy'}" decoding="async"${pageIndex===0?' fetchpriority="high"':''}>
-      ${_mayHomeCategoryArcMarkup(cat)}
+      <img src="${_mayHomeCatAsset(cat.id)}" width="400" height="500" alt="" loading="${pageIndex<2?'eager':'lazy'}" decoding="async"${pageIndex===0?' fetchpriority="high"':''} onerror="this.onerror=null;this.src='${_mayCatAsset(cat.id)}'">
+      <span class="may-home-cat-name">${_escHtml(cat.n)}</span>
     </button>`).join('')}
   </div>`).join('');
   const pagination=document.getElementById('mayHomeCatsPagination');
   if(pagination){
     pagination.innerHTML=pages.map((page,index)=>`<button type="button" onclick="goMayHomeCatPage(${index})" aria-label="Ver categorías ${index*pageSize+1} a ${index*pageSize+page.length}"${index===0?' aria-current="true"':''}></button>`).join('');
   }
-  _ensureMayHomeCatArrows();
+  document.querySelectorAll('.may-home-cat-arrow').forEach(function(button){button.remove();});
   track.onscroll=_updateMayHomeCatControls;
   requestAnimationFrame(_updateMayHomeCatControls);
-  _adjustMayHomeCategoryArcs();
-  requestAnimationFrame(_adjustMayHomeCategoryArcs);
-  setTimeout(_adjustMayHomeCategoryArcs,180);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(_adjustMayHomeCategoryArcs);
   _preloadMayHomeCategoryImages(cats);
 }
 
@@ -6866,6 +6889,7 @@ function _closeMaySearchNow() {
   searchTermMay = '';
   clearTimeout(_searchTimerMay);
   if (sr) { sr.classList.remove('active'); sr.classList.add('hidden'); sr.innerHTML = ''; }
+  document.body.classList.remove('may-search-portal');
   document.body.style.overflow = '';
   const saved = _searchMayPreScrollY;
   _searchMayOverlayOpen = false;
@@ -6942,6 +6966,14 @@ function _doSearchMay(val) {
   if (isMobile && !_searchMayOverlayOpen) {
     _searchMayPreScrollY = window.scrollY || window.pageYOffset || 0;
     _searchMayOverlayOpen = true;
+    /* #maySearchResults vivía dentro de #mayoristaSection. En algunos Safari,
+       ese árbol conserva un containing block propio y position:fixed termina
+       arrancando debajo de las cards que quedaron visibles. Portal al body para
+       que el overlay sea realmente de viewport y no participe del catálogo. */
+    if (sr && sr.parentNode !== document.body) {
+      document.body.appendChild(sr);
+      document.body.classList.add('may-search-portal');
+    }
     history.pushState({view:'searchMay',scrollY:_searchMayPreScrollY}, '');
   }
   // La marca cuenta casi tanto como el nombre: una vez que sale del nombre y vive en
@@ -7131,8 +7163,8 @@ var _RETIRO = {
     horarioLargo: 'Lunes a Sábados 10:00 a 20:00hs'
   },
   mayorista: {
-    dirCorta: 'Ruta Prov. 50 Nº 13080, KM 8 — Guaymallén',
-    dirLarga: 'Ruta Provincial 50 Nº 13080, KM 8 — Guaymallén, Mendoza',
+    dirCorta: 'RP50 13080, km 8 — Guaymallén',
+    dirLarga: 'RP50 13080, km 8 — Guaymallén, Mendoza',
     horarioCorto: 'Lun–Vie 8 a 16 · Sáb 8 a 13hs',
     horarioLargo: 'Lunes a Viernes 08:00 a 16:00hs · Sábados 08:00 a 13:00hs',
     mapa: 'https://maps.app.goo.gl/MXySPy9mbBFm8oVaA'
@@ -10418,6 +10450,167 @@ body.may-redesign.checkout-open #cart-fab-may,body.may-redesign.checkout-open #b
   .cdds-tit{font-size:12.5px}
   .cdds-chip{font-size:14.5px}
   .cdds-chip b{font-size:13.5px}
+}
+</style>
+<style id="codex-category-carousel-parity">
+/* Home mayorista: mismo carrusel editorial aprobado en la minorista. */
+.may-redesign .may-home-band-categories{
+  position:relative;isolation:isolate;padding:74px max(4vw,28px) 72px!important;
+  overflow:hidden;background:#456b89!important;color:#fff
+}
+.may-redesign .may-home-band-categories::before{
+  content:"";position:absolute;z-index:-1;left:0;top:-1px;width:100%;height:82px;
+  background:#f4efe6;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 0H1440V66C1432.5 65.5 1410 64.4 1395 63.3C1380 62.2 1365 60.7 1350 59.3C1335 57.9 1320 56.1 1305 54.7C1290 53.3 1275 51.9 1260 50.7C1245 49.5 1230 48.2 1215 47.3C1200 46.4 1185 45.8 1170 45.3C1155 44.8 1140 44.2 1125 44C1110 43.8 1095 43.8 1080 44C1065 44.2 1050 44.8 1035 45.3C1020 45.8 1005 46.4 990 47.3C975 48.2 960 49.5 945 50.7C930 51.9 915 53.3 900 54.7C885 56.1 870 57.5 855 59.3C840 61.1 825 63.5 810 65.3C795 67.1 780 68.7 765 70C750 71.3 735 72.3 720 73.3C705 74.3 690 75.5 675 76C660 76.5 645 76.2 630 76C615 75.8 600 75.4 585 74.7C570 74 555 73.1 540 72C525 70.9 510 69.5 495 68C480 66.5 465 64.8 450 63.3C435 61.8 420 60.3 405 58.7C390 57.2 375 55.5 360 54C345 52.5 330 51.1 315 50C300 48.9 285 48 270 47.3C255 46.6 240 46.1 225 46C210 45.9 195 46.3 180 46.7C165 47.2 150 47.8 135 48.7C120 49.6 105 50.5 90 52C75 53.5 60 55.8 45 58C30 60.2 7.5 64.1 0 65.3Z'/%3E%3C/svg%3E") center top/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 0H1440V66C1432.5 65.5 1410 64.4 1395 63.3C1380 62.2 1365 60.7 1350 59.3C1335 57.9 1320 56.1 1305 54.7C1290 53.3 1275 51.9 1260 50.7C1245 49.5 1230 48.2 1215 47.3C1200 46.4 1185 45.8 1170 45.3C1155 44.8 1140 44.2 1125 44C1110 43.8 1095 43.8 1080 44C1065 44.2 1050 44.8 1035 45.3C1020 45.8 1005 46.4 990 47.3C975 48.2 960 49.5 945 50.7C930 51.9 915 53.3 900 54.7C885 56.1 870 57.5 855 59.3C840 61.1 825 63.5 810 65.3C795 67.1 780 68.7 765 70C750 71.3 735 72.3 720 73.3C705 74.3 690 75.5 675 76C660 76.5 645 76.2 630 76C615 75.8 600 75.4 585 74.7C570 74 555 73.1 540 72C525 70.9 510 69.5 495 68C480 66.5 465 64.8 450 63.3C435 61.8 420 60.3 405 58.7C390 57.2 375 55.5 360 54C345 52.5 330 51.1 315 50C300 48.9 285 48 270 47.3C255 46.6 240 46.1 225 46C210 45.9 195 46.3 180 46.7C165 47.2 150 47.8 135 48.7C120 49.6 105 50.5 90 52C75 53.5 60 55.8 45 58C30 60.2 7.5 64.1 0 65.3Z'/%3E%3C/svg%3E") center top/100% 100% no-repeat
+}
+.may-redesign .may-home-band-categories::after{
+  content:"";position:absolute;z-index:0;left:0;bottom:-1px;width:100%;height:54px;
+  background:#dcebf5;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 46C120 68 235 70 350 54C475 36 580 27 710 44C845 62 945 73 1070 55C1200 36 1320 25 1440 49V100H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath fill='%23000' d='M0 46C120 68 235 70 350 54C475 36 580 27 710 44C845 62 945 73 1070 55C1200 36 1320 25 1440 49V100H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;
+  pointer-events:none
+}
+.may-redesign .may-home-band-categories>.may-home-shell{position:relative;z-index:1}
+.may-redesign .may-home-categories-head{display:block!important;margin:0 0 24px!important;text-align:center}
+.may-redesign .may-home-categories-head .may-home-section-kicker{
+  display:inline-block!important;padding:0 12px 8px!important;border-bottom:2px solid rgba(255,255,255,.78)!important;
+  color:#fff!important;font-size:14px!important;font-weight:800!important;letter-spacing:.14em!important;text-transform:uppercase
+}
+.may-redesign .may-home-categories-head .may-home-section-kicker::after{display:none!important}
+.may-redesign .may-home-cats-carousel{position:relative;width:min(1260px,100%)!important;margin:0 auto!important;overflow:hidden!important}
+.may-redesign .may-home-cats-grid{
+  display:flex!important;width:100%;gap:18px!important;padding:0!important;overflow-x:auto!important;
+  scroll-behavior:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch
+}
+.may-redesign .may-home-cats-grid::-webkit-scrollbar{display:none}
+.may-redesign .may-home-cat-page{
+  display:grid!important;flex:0 0 100%;grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  gap:20px!important;padding:0!important;align-items:start;scroll-snap-align:start;scroll-snap-stop:always
+}
+.may-redesign .may-home-cat{
+  display:flex!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;
+  aspect-ratio:auto!important;flex-direction:column;align-items:center;gap:12px!important;padding:0!important;
+  overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:#fff!important;scroll-snap-align:none!important;cursor:pointer
+}
+.may-redesign .may-home-cat>img{
+  display:block;width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:4/5!important;
+  object-fit:cover!important;object-position:center!important;border:0!important;border-radius:22px!important;
+  background:#eadfce!important;box-shadow:0 10px 24px rgba(18,47,70,.16)!important;
+  transition:transform .28s ease!important
+}
+.may-redesign .may-home-cat:hover>img,.may-redesign .may-home-cat:focus-visible>img{transform:scale(1.025)!important}
+.may-redesign .may-home-cat-name{
+  display:flex;align-items:flex-start;justify-content:center;width:100%;min-height:2.4em;color:#fff!important;
+  font-size:17px!important;font-weight:760;line-height:1.2!important;text-align:center;text-wrap:balance
+}
+.may-redesign .may-home-cat-pagination{display:flex!important;align-items:center;justify-content:center;gap:8px!important;margin-top:22px!important}
+.may-redesign .may-home-cat-pagination button{
+  position:relative;width:24px!important;height:24px!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;cursor:pointer
+}
+.may-redesign .may-home-cat-pagination button::before{
+  content:"";position:absolute;left:8px!important;top:8px!important;width:8px!important;height:8px!important;
+  border:0!important;border-radius:999px;background:rgba(255,255,255,.34)!important;
+  transition:width .22s ease,left .22s ease,background .22s ease!important
+}
+.may-redesign .may-home-cat-pagination button[aria-current="true"]::before{
+  left:3px!important;width:18px!important;background:#fff!important;transform:none!important
+}
+.may-redesign .may-home-cat-arrow{display:none!important}
+/* Evita que dos toques rápidos sobre los controles de compra activen el
+   zoom del navegador. El gesto de zoom general sigue disponible fuera de ellos. */
+.pcard,.qty-row,.qty-btn,.add-btn,.mini-qty-btn,.mix-add-btn,.granola-add-btn,
+.product-detail-buy,.cart-item-controls{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){
+  .may-redesign .may-home-band-categories{padding:60px 16px 60px!important}
+  .may-redesign .may-home-band-categories::before{height:74px}
+  .may-redesign .may-home-band-categories::after{height:42px}
+  .may-redesign .may-home-categories-head{margin-bottom:20px!important}
+  .may-redesign .may-home-categories-head .may-home-section-kicker{font-size:13px!important}
+  .may-redesign .may-home-cats-grid{gap:14px!important}
+  .may-redesign .may-home-cat-page{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 12px!important}
+  .may-redesign .may-home-cat{gap:8px!important}
+  .may-redesign .may-home-cat>img{border-radius:20px!important}
+  .may-redesign .may-home-cat-name{min-height:2.45em;font-size:15px!important;line-height:1.22!important}
+  .may-redesign .may-home-cat-pagination{margin-top:18px!important}
+}
+</style>
+<style id="codex-home-promo-banners-v2">
+/* Home mayorista: tres banners editoriales basados en los fondos aprobados. */
+.may-redesign .may-home-band-banners{padding:60px 0 72px!important;background:#f4efe6!important}
+.may-redesign .may-home-promo-stack{
+  display:grid!important;width:min(1180px,calc(100% - 40px))!important;gap:22px!important;margin:0 auto!important
+}
+.may-redesign .may-home-promo{
+  position:relative;display:block;min-height:380px;overflow:hidden;border:1px solid rgba(35,77,108,.1);
+  border-radius:28px;background:#dcebf5;color:#123f63;text-decoration:none;isolation:isolate;
+  box-shadow:0 12px 30px rgba(27,65,92,.1);transition:transform .22s ease,box-shadow .22s ease
+}
+.may-redesign a.may-home-promo:hover{transform:translateY(-2px);box-shadow:0 17px 38px rgba(27,65,92,.14)}
+.may-redesign a.may-home-promo:focus-visible{outline:3px solid #4f83a5;outline-offset:4px}
+.may-redesign .may-home-promo-buy{min-height:420px}
+.may-redesign .may-home-promo>img{
+  position:absolute;z-index:-1;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);max-width:none;
+  object-fit:cover;object-position:center;pointer-events:none
+}
+.may-redesign .may-home-promo-copy{
+  position:relative;z-index:1;display:flex;width:57%;height:100%;min-height:inherit;padding:50px 54px;
+  justify-content:center;align-items:flex-start;flex-direction:column
+}
+.may-redesign .may-home-promo-kicker{
+  display:block;margin-bottom:17px;color:inherit;font-size:14px;font-weight:800;letter-spacing:.2em;text-transform:uppercase
+}
+.may-redesign .may-home-promo-kicker::after{content:"";display:block;width:76px;height:4px;margin-top:14px;border-radius:99px;background:currentColor}
+.may-redesign .may-home-promo h2{
+  margin:0;color:inherit;font-size:clamp(42px,3.8vw,56px);font-weight:850;letter-spacing:-.045em;line-height:.98;text-wrap:balance
+}
+.may-redesign .may-home-promo-buy .may-home-promo-copy{width:61%}
+.may-redesign .may-home-promo p{max-width:560px;margin:22px 0 0;color:inherit;font-size:18px;font-weight:520;line-height:1.45}
+.may-redesign .may-home-buy-facts{
+  display:grid;width:min(560px,100%);grid-template-columns:1fr 1fr;margin-top:30px;overflow:hidden;
+  border:1px solid rgba(49,95,129,.1);border-radius:22px;background:rgba(255,255,255,.78);box-shadow:0 8px 22px rgba(33,73,101,.08)
+}
+.may-redesign .may-home-buy-facts>span{display:flex;min-width:0;align-items:center;gap:14px;padding:17px 20px;color:#123f63;font-size:16px;line-height:1.28}
+.may-redesign .may-home-buy-facts>span+span{border-left:1px solid rgba(49,95,129,.2)}
+.may-redesign .may-home-buy-facts img{width:42px;height:42px;flex:none;object-fit:contain}
+.may-redesign .may-home-buy-facts b{display:block;margin-bottom:2px;font-size:16px;font-weight:850}
+.may-redesign .may-home-promo-list{color:#fff;background:#165779}
+.may-redesign .may-home-promo-list .may-home-promo-copy{width:58%}
+.may-redesign .may-home-promo-list p{color:rgba(255,255,255,.88)}
+.may-redesign .may-home-promo-growth{color:#123f63;background:#f4efe6}
+.may-redesign .may-home-promo-cta{
+  display:inline-flex;align-items:center;gap:18px;margin-top:27px;padding:15px 24px;border-radius:999px;
+  background:#f7f0e5;color:#123f63;font-size:15px;font-weight:820;box-shadow:0 8px 22px rgba(8,47,76,.14)
+}
+.may-redesign .may-home-promo-cta>span{font-size:24px;line-height:.7;transition:transform .18s ease}
+.may-redesign a.may-home-promo:hover .may-home-promo-cta>span{transform:translateX(3px)}
+.may-redesign .may-home-promo-cta-blue{background:#17628b;color:#fff}
+@media(max-width:760px){
+  .may-redesign .may-home-band-banners{padding:28px 0 42px!important}
+  .may-redesign .may-home-promo-stack{width:calc(100% - 24px)!important;gap:14px!important}
+  .may-redesign .may-home-promo,.may-redesign .may-home-promo-buy{min-height:278px;border-radius:22px}
+  .may-redesign .may-home-promo-copy{width:61%;padding:22px 13px 22px 19px}
+  .may-redesign .may-home-promo-buy .may-home-promo-copy{width:61%}
+  .may-redesign .may-home-promo-list .may-home-promo-copy{width:62%}
+  .may-redesign .may-home-promo-kicker{margin-bottom:10px;font-size:9px;letter-spacing:.16em;white-space:nowrap}
+  .may-redesign .may-home-promo-kicker::after{width:45px;height:2px;margin-top:8px}
+  .may-redesign .may-home-promo h2{font-size:27px;line-height:1.01}
+  .may-redesign .may-home-promo p{margin-top:11px;font-size:11.5px;line-height:1.38}
+  .may-redesign .may-home-buy-facts{margin-top:14px;border-radius:14px}
+  .may-redesign .may-home-buy-facts>span{gap:6px;padding:9px 7px;font-size:9px;line-height:1.22}
+  .may-redesign .may-home-buy-facts img{width:25px;height:25px}
+  .may-redesign .may-home-buy-facts b{font-size:9.5px}
+  .may-redesign .may-home-promo-cta{gap:10px;margin-top:15px;padding:10px 13px;font-size:10px}
+  .may-redesign .may-home-promo-cta>span{font-size:18px}
+  .may-redesign .may-home-promo-buy>img{object-position:50% center}
+  .may-redesign .may-home-promo-list>img{object-position:51% center}
+  .may-redesign .may-home-promo-growth>img{object-position:50% center}
+}
+@media(prefers-reduced-motion:reduce){
+  .may-redesign .may-home-promo,.may-redesign .may-home-promo-cta>span{transition:none}
 }
 </style>
 <style id="logo-proporcional">
