@@ -7410,8 +7410,16 @@ function _coCuponMotivo(c){
   return '';
 }
 
+function _coPagoMayoristaActual(){
+  var r=document.querySelector('input[name="coPago"]:checked');
+  return r ? r.value : '';
+}
+
 function _coCuponDescuento(total){
   if(!_coCupon || !total || total<=0) return 0;
+  /* El descuento navideño y el 5% en efectivo son alternativas, nunca
+     acumulables. El efectivo se coordina por fuera del cálculo automático. */
+  if(_coPagoMayoristaActual()==='efectivo') return 0;
   return Math.round(total * _coCupon.porcentaje / 100);
 }
 
@@ -7601,6 +7609,15 @@ function _coRenderSummary() {
   /* Con cupon se muestra el total viejo tachado al lado del nuevo, asi el
      resumen sigue siendo dos columnas y no se desarma el flex. */
   var dto = isMin ? 0 : _coCuponDescuento(total);
+  if (!isMin && _coCupon) {
+    _coCuponDecir(
+      _coPagoMayoristaActual()==='efectivo'
+        ? 'El cupón no se combina con el descuento en efectivo.'
+        : 'Cupón aplicado: '+_coCupon.porcentaje+'% de descuento.',
+      true,
+      true
+    );
+  }
   document.getElementById('coSummary').innerHTML =
     '<span>' + count + ' producto' + (count !== 1 ? 's' : '') + '</span>' +
     '<span>Total: ' + (dto ? '<s>$' + fmt(total) + '</s>' : '') +
