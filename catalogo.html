@@ -8,9 +8,9 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <title>Lista Mayorista | Paladear Distribuidora</title>
-<meta name="description" content="Lista mayorista completa de Paladear Distribuidora, Mendoza. Venta únicamente por bulto cerrado. Mínimo de $250.000 solo en el primer pedido.">
+<meta name="description" content="Lista mayorista completa de Paladear Distribuidora, Mendoza. Venta únicamente por bulto cerrado. Mínimo de $150.000 solo en el primer pedido.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://paladear.github.io/paladeardistribuidora/catalogo.html">
+<link rel="canonical" href="https://mayorista.paladear.com.ar/catalogo.html">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-may-p-48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,6 +300,10 @@ body{font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:va
 .co-radio input{flex-shrink:0;margin-top:2px;accent-color:var(--azul);width:16px;height:16px}
 .co-radio span{font-size:13px;color:var(--fg);line-height:1.4}
 /* Row de campos lado a lado */
+.co-cargo{margin-top:16px;border:1px solid #e3c98a;background:#fdf8ec;border-radius:12px;padding:13px 14px}
+.co-cargo.hidden{display:none}
+.co-cargo-tit{font-weight:800;font-size:14px;color:#8a6d1f;margin-bottom:3px}
+.co-cargo-sub{font-size:12.5px;color:#7d6b43;line-height:1.4;margin-bottom:11px}
 .co-field-row{display:flex;gap:10px}
 .co-field-row .co-field{margin-bottom:16px}
 /* Radio tipo casa/depto inline */
@@ -352,7 +356,7 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
 .ayuda img{width:21px;height:21px;object-fit:contain}
 .ayuda b{color:#123f63}
 .descb-banner{border:1px solid #c5dce9;background:#dcebf5;box-shadow:0 10px 28px rgba(35,72,98,.09)}
-.descb-name,.descb-go,.descb-note b,.descb-bulto b,.descb-cnt{color:#17486c}
+.descb-name,.descb-go,.descb-note,.descb-note b,.descb-bulto,.descb-bulto b,.descb-cnt{color:#17486c}
 .descb-go,.descb-bulto{border-color:#bdd5e4;background:rgba(255,255,255,.72);color:#46677d}
 .descb-fill{background:#456b89}
 .descb-track{background:#c8dce8}
@@ -361,6 +365,7 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
 .descb-note{margin-bottom:10px}
 .descb-mlabel,.descb-track,.descb-reward{display:none!important}
 .descb-bulto{margin-top:0}
+.aviso-may{background:#edf5f9!important;border-color:#bdd5e4!important;color:#17486c!important}
 .rubro-h{background:#456b89}
 .tabla{border-color:#d5e2ea;box-shadow:0 5px 16px rgba(31,65,89,.055)}
 .cat-h{background:#456b89}
@@ -382,6 +387,51 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
   .wrap{width:calc(100% - 18px);padding:20px 0 30px}
   .ayuda{font-size:12px}
 }
+.fila.sin-stock{opacity:.85}
+.pr.sinst{color:#8a8f96;font-weight:600;font-size:13px}
+.b-consultar{display:inline-block;background:#1f9d55;color:#fff;border-radius:8px;padding:6px 10px;
+  font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.b-consultar:hover{background:#17844b}
+
+/* Paridad visual con la lista minorista: misma cabecera, onda, chips y mini-header. */
+body{background:#f7f3ec;color:#173f61;padding-bottom:86px}
+.top{position:relative;overflow:visible;background:radial-gradient(ellipse at 18% -25%,rgba(255,255,255,.48),transparent 45%),linear-gradient(118deg,#d2e0e7 0%,#bfd1da 48%,#b7cad4 100%);border:0;box-shadow:none;isolation:isolate}
+.top:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.2;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+.catalog-header-wave{position:absolute;z-index:0;left:0;right:0;bottom:-1px;height:58px;overflow:hidden;pointer-events:none}.catalog-header-wave svg{display:block;width:100%;height:100%}
+.top-in{position:relative;z-index:2;max-width:1440px;height:auto;min-height:154px;padding:13px 30px 55px;display:grid;grid-template-columns:118px minmax(420px,830px) 118px;grid-template-rows:58px 55px;justify-content:space-between;align-content:start;gap:7px 28px}
+.top-logo-link{position:absolute;left:clamp(25px,4.7vw,72px);top:34px;z-index:3;display:block;width:110px;height:110px;overflow:hidden;border:2px solid rgba(255,255,255,.92);border-radius:50%;background:#456b89;box-shadow:0 8px 20px rgba(17,44,66,.28);line-height:0}
+.top-logo-link .logo{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border-radius:0;background:transparent;object-fit:cover;transform:scale(1.55)}
+.fila-busq{display:contents}.busq-wrap{grid-column:2;grid-row:1;align-self:center}.busq-wrap input{height:56px;border:1.5px solid rgba(255,255,255,.96);border-radius:30px;padding:0 54px 0 52px;background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(239,247,250,.68));box-shadow:0 8px 22px rgba(23,63,97,.10),inset 0 1px 0 #fff;font-size:17px;color:#274f70}
+.catalog-nav{grid-column:2;grid-row:2;display:flex;align-items:flex-start;justify-content:center;gap:13px;padding-top:4px}.catalog-nav a{height:48px;padding:0 25px;border:1.5px solid rgba(255,255,255,.98);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(237,245,248,.58));color:var(--azul-dark);font:800 15px/1 'Montserrat',sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;box-shadow:0 7px 17px rgba(23,63,97,.09),inset 0 1px 0 #fff;white-space:nowrap}.catalog-nav a.active{background:#fff}.catalog-nav img{width:24px;height:24px;object-fit:contain}.list-short{display:none}
+.top-actions{display:flex;align-items:center;gap:9px;justify-content:flex-end;grid-column:3;grid-row:1}.btn-cat,.btn-print{width:54px;height:54px;padding:0;border:1.5px solid rgba(255,255,255,.96);border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(239,247,250,.68));color:var(--azul-dark);box-shadow:0 7px 17px rgba(23,63,97,.13),inset 0 1px 0 #fff;cursor:pointer}.btn-cat .btn-cat-label{display:none}.btn-print{font-size:0}.btn-print svg{width:21px;height:21px}.ham i{background:var(--azul);height:2px}
+.btn-volver,.top-t{display:none}.top-in>.btn-print{display:none!important}.fila-busq>.btn-cat{display:flex;grid-column:3;grid-row:1;justify-self:start}.top-in>.top-actions>.btn-print{display:flex!important;grid-column:auto;grid-row:auto;justify-self:auto}
+.catalog-mini{position:fixed;z-index:69;top:10px;left:50%;width:min(760px,calc(100% - 24px));height:60px;padding:4px 7px 4px 8px;display:flex;align-items:center;gap:9px;border:1.5px solid rgba(255,255,255,.96);border-radius:31px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,238,244,.88));box-shadow:0 12px 30px rgba(23,63,97,.19),inset 0 1px 0 #fff;backdrop-filter:blur(16px);transform:translate(-50%,-92px);opacity:0;pointer-events:none;transition:transform .28s ease,opacity .22s ease}.catalog-mini.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}.catalog-mini-home{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:50%;background:transparent;overflow:hidden}.catalog-mini-home img{width:48px;height:48px;border-radius:50%;object-fit:cover;transform:scale(1.55)}.catalog-mini-search{position:relative;flex:1;min-width:0}.catalog-mini-search input{width:100%;height:44px;padding:0 42px;border:1px solid #d9e6ed;border-radius:23px;background:#fff;color:var(--azul-dark);font:600 14px/1 'Montserrat',sans-serif;outline:none}.catalog-mini-cat,.catalog-mini-print{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:1px solid #d8e6ed;border-radius:50%;background:#fff;color:var(--azul-dark);cursor:pointer}.catalog-mini-cat{background:var(--azul-dark)}.catalog-mini-cat .ham i{background:#fff}.catalog-mini-print svg{width:20px;height:20px}
+.wrap{max-width:1310px;padding:12px 28px 32px}.catalog-intro{margin:0 0 24px}.catalog-intro h1{font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-2px;color:var(--azul-dark);font-weight:900}.catalog-intro p{margin-top:8px;font-size:18px;font-weight:600;color:#607b90}.catalog-intro:after{content:'';display:block;width:92px;height:5px;margin-top:18px;border-radius:9px;background:#79a8c6}.ayuda{display:none!important}.cat-chips{display:flex;align-items:center;gap:9px;margin:0 0 20px;overflow-x:auto;padding:2px 1px 7px}.cat-chip{height:38px;padding:0 16px;border:1px solid #cbdce6;border-radius:20px;background:#fff;color:var(--azul-dark);font:700 12px/1 'Montserrat',sans-serif;white-space:nowrap;cursor:pointer}.cat-chip.main{display:flex;align-items:center;gap:8px;background:#edf5f9;font-weight:800}.cat-chip.main svg{width:17px;height:17px}.rubro-h{min-height:58px;padding:13px 20px;border-radius:18px 18px 0 0;background:#d5e8f3;color:var(--azul-dark);font-size:23px;letter-spacing:-.5px;text-transform:none}.tabla{border:1px solid #d4e1e8;border-top:none;border-radius:0 0 18px 18px;box-shadow:0 10px 30px rgba(23,63,97,.06)}.hdr,.fila{padding:9px 16px;gap:13px}.fila{min-height:70px;background:#fff}.fila:nth-child(even){background:#fcfdfd}.prod-cell{display:flex;align-items:center;gap:13px;min-width:0}.prod-thumb{width:50px;height:50px;flex:0 0 50px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid #e2e8eb;padding:3px}
+@media(max-width:760px){body{padding-bottom:94px}.catalog-header-wave{height:28px}.top-in{min-height:142px;padding:8px 10px 28px;grid-template-columns:60px minmax(0,1fr) 86px;grid-template-rows:50px 44px;gap:6px 8px}.top-logo-link{left:10px;top:24px;width:82px;height:82px}.busq-wrap{grid-column:2;grid-row:1}.busq-wrap input{height:42px;font-size:14px;padding-left:40px}.top-actions{grid-column:3;grid-row:1}.btn-cat,.btn-print{width:40px;height:40px}.fila-busq>.btn-cat{justify-self:start}.top-in>.btn-print{justify-self:end}.catalog-nav{grid-column:1/4;grid-row:2;gap:4px}.catalog-nav a{height:37px;min-width:118px;padding:0 16px;font-size:11px;gap:6px;justify-content:center}.catalog-nav img{width:17px;height:17px}.catalog-mini{top:7px;width:calc(100% - 14px);height:56px;padding:3px 6px;gap:6px}.catalog-mini-home{width:48px;height:48px;flex-basis:48px}.catalog-mini-home img{width:44px;height:44px}.catalog-mini-search input{height:40px;font-size:13px}.catalog-mini-cat,.catalog-mini-print{width:40px;height:40px;flex-basis:40px}.list-long{display:none}.list-short{display:inline}.wrap{padding:12px 9px 18px}.catalog-intro{padding:0 7px;margin-bottom:20px}.catalog-intro h1{font-size:34px;letter-spacing:-1.5px}.catalog-intro p{font-size:15px}.catalog-intro:after{width:66px;height:4px;margin-top:13px}.descb-banner{padding:14px;display:block}.cat-chips{gap:7px;margin-bottom:14px;padding-bottom:5px}.cat-chip{height:35px;padding:0 13px;font-size:10.5px}.rubro-h{min-height:48px;padding:10px 12px;font-size:18px;border-radius:14px 14px 0 0}.tabla{border-radius:0 0 14px 14px}.hdr,.fila{gap:4px;padding:7px 6px}.fila{min-height:64px}.prod-cell{gap:6px}.prod-thumb{width:38px;height:38px;flex-basis:38px;border-radius:9px;padding:2px}.nom{font-size:10.8px;line-height:1.18}.pr{font-size:10.8px;padding:4px 1px}}
+@media print{.catalog-intro,.catalog-nav,.catalog-mini,.cat-chips,.prod-thumb{display:none!important}.prod-cell{display:block}}
+/* Ajuste final: el mini-header debe seguir siendo reconocible al volver desde el scroll. */
+.catalog-mini-home img{transform:scale(2)}
+@media(max-width:760px){.catalog-mini-home{width:48px;height:48px;flex-basis:48px}.catalog-mini-home img{width:44px;height:44px}}
+@media(max-width:760px){
+  .catalog-header-wave{height:46px}
+  .top-in{min-height:182px;padding-top:16px;padding-bottom:48px;grid-template-columns:84px minmax(0,1fr) 88px;gap:6px 8px}
+  .top-logo-link{top:30px}
+  .top-actions{gap:8px}
+  .top-actions>.btn-print{display:none!important}
+  .catalog-nav{gap:8px}
+  .catalog-nav a{min-width:104px;padding:0 13px}
+  .catalog-mini{gap:5px}
+  .catalog-mini-home{width:48px;height:48px;flex-basis:48px}
+  .catalog-mini-home img{width:44px;height:44px}
+  .catalog-mini-print{display:none}
+}
+/* Ajuste de alineación del encabezado: buscador y hamburguesa quedan a la misma altura. */
+.top-in{row-gap:14px}
+.busq-wrap,.top-actions{align-self:center;position:relative;top:7px;transform:none}
+@media(max-width:760px){
+  .top-in{row-gap:14px}
+  .busq-wrap,.top-actions{top:6px}
+}
 </style>
 </head>
 <body>
@@ -397,18 +447,29 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
     <a class="top-logo-link" href="index.html" aria-label="Volver a Paladear Distribuidora"><img class="logo" src="logo-mayorista-hd.webp" alt="Paladear Distribuidora"></a>
     <div class="top-t">Lista Mayorista<small>Paladear Distribuidora</small></div>
     <button class="btn-print" onclick="window.print()"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/></svg> Imprimir</button>
-  </div>
-  <div class="fila-busq">
-    <button class="btn-cat" onclick="abrirCats()"><span class="ham"><i></i><i></i><i></i></span>Categorías</button>
+    <div class="fila-busq">
     <div class="busq-wrap">
-      <input id="q" type="search" placeholder="Buscar un producto…" autocomplete="off"
+      <input id="q" type="search" placeholder="Buscar…" autocomplete="off"
              oninput="alEscribir(this.value)" onfocus="alEscribir(this.value)" onblur="ocultarSugPronto()"
              onkeydown="teclaBuscador(event)">
       <button class="q-x" id="qx" onclick="limpiar()" aria-label="Borrar lo escrito">×</button>
       <div class="sug" id="sug"></div>
     </div>
+    <nav class="catalog-nav" aria-label="Navegación principal"><a href="index.html#home"><img src="may-icon-home-filled.png" alt="">Home</a><a class="active" href="catalogo.html" aria-current="page"><img src="may-icon-price-list-filled.svg" alt=""><span class="list-long">Lista de precios</span><span class="list-short">Lista</span></a></nav>
+    </div>
+    <div class="top-actions">
+      <button class="btn-cat" onclick="abrirCats()" aria-label="Abrir categorías"><span class="ham"><i></i><i></i><i></i></span></button>
+      <button class="btn-print" onclick="window.print()" aria-label="Imprimir lista"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4h-2"/></svg></button>
+    </div>
   </div>
+  <div class="catalog-header-wave" aria-hidden="true"><svg viewBox="0 0 1440 72" preserveAspectRatio="none"><path fill="#f7f3ec" d="M0 29C138-8 276 14 429 25c196 14 313 40 505 21 177-18 317-11 506-34v60H0Z"/></svg></div>
 </header>
+<div class="catalog-mini" id="catalogMini" aria-label="Navegación rápida">
+  <a class="catalog-mini-home" href="#top" aria-label="Volver al inicio de la lista"><img src="logo-mayorista-hd.webp" alt=""></a>
+  <div class="catalog-mini-search"><input id="qSticky" type="search" placeholder="Buscar productos…" autocomplete="off" aria-label="Buscar productos" oninput="buscarSticky(this.value)" onkeydown="teclaSticky(event)"><button class="q-x" id="qxSticky" onclick="limpiarSticky()" aria-label="Borrar lo escrito">×</button></div>
+  <button class="catalog-mini-print" onclick="window.print()" aria-label="Imprimir o guardar como PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5h-2"/><path d="M6 14h12v8H6z"/></svg></button>
+  <button class="catalog-mini-cat" onclick="abrirCats()" aria-label="Abrir categorías"><span class="ham"><i></i><i></i><i></i></span></button>
+</div>
 
 <div class="cat-ov" id="catOv" onclick="cerrarCats()"></div>
 <aside class="cat-panel" id="catPanel">
@@ -417,6 +478,7 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
 </aside>
 
 <main class="wrap">
+  <div class="catalog-intro"><h1>Lista mayorista</h1><p>Elegí productos por bulto y armá tu pedido.</p></div>
   <div class="ayuda"><img src="may-icon-box-outline.png" alt="" aria-hidden="true"><span>La venta es <b>únicamente por bulto cerrado</b>. Escribí <b>cuántos bultos</b> querés de cada producto en el casillero de la derecha — abajo del nombre dice cuánto trae cada bulto.</span></div>
   <div class="descb-wrap">
     <div class="descb-banner" id="descBanner">
@@ -426,12 +488,13 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
         <span class="descb-go">Solo bulto cerrado</span>
       </div>
       <div class="descb-note" id="descbNote"></div>
-      <div class="descb-mlabel" id="descbLabel"><span class="descb-cnt" id="descbCnt">$0</span><span class="descb-goal" id="descbGoal">Mínimo 1er pedido: $250.000</span></div>
+      <div class="descb-mlabel" id="descbLabel"><span class="descb-cnt" id="descbCnt">$0</span><span class="descb-goal" id="descbGoal">Mínimo 1er pedido: $150.000</span></div>
       <div class="descb-track" id="descbTrack"><div class="descb-fill" id="descbFill"></div></div>
       <div class="descb-reward" id="descbRw"></div>
       <div class="descb-bulto">Los precios expresados en este catálogo <b>NO INCLUYEN IVA</b>.</div>
     </div>
   </div>
+  <div class="cat-chips" id="catChips" aria-label="Accesos rápidos a categorías"></div>
   <div class="volver" id="volver"><span class="txt" id="volverTxt"></span><button onclick="limpiar()">← Ver toda la lista</button></div>
   <div id="lista"><div class="cargando">Cargando la lista de precios…</div></div>
 </main>
@@ -460,13 +523,22 @@ body{--catalog-safe-start:calc(clamp(25px,4.7vw,72px) + 110px + 64px);background
 </div>
 
 
+<script src="buscador.js?v=1"></script>
 <script>
 const WA='5492615652251';   // WhatsApp mayorista
-const MIN_PRIMER_PEDIDO=250000;  // mínimo SOLO para el primer pedido; después se compra sin mínimo
+const MIN_PRIMER_PEDIDO=150000;  // mínimo SOLO para el primer pedido; después se compra sin mínimo
 const PEDIDOS_KEY='paladear_pedidos_may_v1';   // misma clave que la web: si ya pidió ahí, acá tampoco es su primer pedido
 /* El mínimo rige únicamente mientras no haya ningún pedido en el historial local (igual que la web) */
 function esPrimerPedido(){ try{ const a=JSON.parse(localStorage.getItem(PEDIDOS_KEY)||'[]'); return !Array.isArray(a)||a.length===0; }catch(e){ return true; } }
 function minimoVigente(){ return esPrimerPedido()?MIN_PRIMER_PEDIDO:0; }
+/* Los precios y los bultos salen de los MISMOS archivos que lee la web mayorista:
+   precios-may.csv (lo que se publica al subir el Excel) y catalogo-panel.json
+   (las fichas). Antes esta pagina seguia leyendo el Google Sheet, que quedo
+   congelado: 95 de los 341 productos tenian ahi otro precio que el publicado, y
+   el cliente armaba el pedido con esos. */
+const ARCHIVO_PRECIOS='precios-may.csv';
+const ARCHIVO_PANEL='catalogo-panel.json';
+const WA_MAYORISTA='5492615652251';
 const SHEET='https://docs.google.com/spreadsheets/d/1aANKgaQFoiAixKQvPlRpZ0_PBQhES-iBWqOG1bsuLyg/gviz/tq?tqx=out:csv&sheet=';
 const INFO_MAY_CSV='https://docs.google.com/spreadsheets/d/1aANKgaQFoiAixKQvPlRpZ0_PBQhES-iBWqOG1bsuLyg/gviz/tq?tqx=out:csv&sheet=Info%20Mayorista';
 
@@ -490,28 +562,32 @@ function _parseCSV(t){
   return f;
 }
 
-let PRODS=[], CATS=[], pedido={}, filtro='';
+let PRODS=[], CATS=[], pedido={}, filtro='', FOTOS={};
 
 async function cargar(){
   try{
-    const [infoTxt,preTxt]=await Promise.all([
-      fetch(INFO_MAY_CSV+'&t='+Date.now(),{cache:'no-store'}).then(r=>r.text()),
-      fetch(SHEET+'Mayorista&t='+Date.now(),{cache:'no-store'}).then(r=>r.text())
+    const [panel,preTxt]=await Promise.all([
+      fetch(ARCHIVO_PANEL+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({})),
+      fetch(ARCHIVO_PRECIOS+'?t='+Date.now(),{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('lista'); return r.text(); })
     ]);
-    /* Hoja "Info Mayorista": A=Artículo, B=Nombre, C=Bulto ("12 unid." / "2,5 kg") */
-    const INFO={};
-    _parseCSV(infoTxt).forEach((c,i)=>{
-      if(i===0||c.length<3)return;
-      const artId=(c[0]||'').trim(); if(!artId)return;
-      const nombre=(c[1]||'').trim();
-      const bultoRaw=(c[2]||'').trim();
+    /* Las fichas del panel: nombre lindo, bulto cerrado y si está apagado. */
+    const INFO={}, OCULTOS={}, RUBROS_APAGADOS={};
+    FOTOS=(panel&&panel.fotos)||{};
+    const fichas=(panel&&panel.fichas)||{};
+    ((panel&&panel.rubrosOcultos)||[]).forEach(r=>{ RUBROS_APAGADOS[String(r).trim().toUpperCase()]=true; });
+    Object.keys(fichas).forEach((idFicha)=>{
+      const artId=String(idFicha).trim(); if(!artId)return;
+      const f=fichas[artId]||{};
+      if(f.oculto===true){ OCULTOS[artId]=true; return; }   // apagado desde el panel
+      const nombre=(f.nombre||'').trim();
+      const bultoRaw=String(f.bulto==null?'':f.bulto).trim();
       const bulto = parseFloat(bultoRaw.replace(',','.'))||1;   // misma lectura que la web
       const e={
-        nombre,
+        nombre, marca:f.marca||'', envase:f.envase||'',
         bulto,
         // Un bulto con decimales (ej. 11,34) nunca son unidades sueltas: es peso.
-        // Así, si en la planilla falta la palabra "kg", igual se muestra bien.
-        bultoUnidad: (/kg|kgr|kilo/i.test(bultoRaw) || bulto%1!==0) ? 'kg' : 'unidad'
+        // Así, si en la ficha falta la palabra "kg", igual se muestra bien.
+        bultoUnidad: f.bultoUnidad || ((/kg|kgr|kilo/i.test(bultoRaw) || bulto%1!==0) ? 'kg' : 'unidad')
       };
       INFO[artId]=e;
       if(nombre&&_norm(nombre)!==artId)INFO[_norm(nombre)]=e;
@@ -525,18 +601,25 @@ async function cargar(){
       const artId=(c[3]||'').trim();
       const nombre=(c[4]||'').trim();
       const pu=_precio(c[5]||'');                 // precio por unidad
-      if(!nombre||!pu||!rubro)return;
+      // Precio 0 = sin stock: se muestra igual, sin precio y con la consulta.
+      if(!nombre||!rubro)return;
+      if(artId&&OCULTOS[artId])return;            // producto apagado en el panel
+      if(RUBROS_APAGADOS[rubro])return;           // rubro apagado en el panel
       const cat=RUBRO_MAP[rubro]; if(!cat)return;
       catMap[cat.id]=cat;
       const inf=INFO[artId]||INFO[_norm(nombre)]||{};
       const bulto=inf.bulto||1;
       const bultoUnidad=inf.bultoUnidad||'unidad';
+      const foto=artId&&FOTOS[artId]
+        ? `fotos/${artId}.${FOTOS[artId].ext||'webp'}?v=${FOTOS[artId].v||1}`
+        : '';
       tmp.push({
         id:artId||_norm(nombre), cat:cat.id, nombre:_tc(inf.nombre||nombre),
         pu, bulto, bultoUnidad,
         pb:pu*bulto,                              // precio del bulto cerrado (se redondea recién al mostrar,
                                                   // igual que la web: si no, con varios bultos se acumula diferencia)
-        bultoLabel:bultoTexto(bulto,bultoUnidad)
+        sinStock:!pu, marca:inf.marca, envase:inf.envase,
+        bultoLabel:bultoTexto(bulto,bultoUnidad), foto
       });
     });
     PRODS=tmp;
@@ -562,11 +645,13 @@ function cantTexto(p,it){
 function render(){
   const cont=document.getElementById('lista');
   const f=_norm(filtro);
+  const hallados=f?new Set(_buscar(filtro).prods):null;
   let html='',hay=0;
   // El menú de categorías se arma con TODAS, sin importar el filtro del buscador
   document.getElementById('catList').innerHTML=CATS.map(c=>
     `<button class="cat-b" onclick="irA('${c.id}')">${c.n}<span>${PRODS.filter(p=>p.cat===c.id).length}</span></button>`
   ).join('');
+  document.getElementById('catChips').innerHTML=`<button class="cat-chip main" onclick="abrirCats()" aria-label="Desplegar categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categorías <span aria-hidden="true">⌄</span></button>`;
   // Aviso de búsqueda activa
   const vb=document.getElementById('volver');
   vb.classList.toggle('on',!!filtro);
@@ -574,7 +659,7 @@ function render(){
   document.getElementById('qx').classList.toggle('on',!!filtro);
   CATS.forEach(cat=>{
     let items=PRODS.filter(p=>p.cat===cat.id);
-    if(f) items=items.filter(p=>_norm(p.nombre).includes(f));
+    if(f) items=items.filter(p=>hallados.has(p));
     if(!items.length)return;
     hay+=items.length;
     items.sort((a,b)=>a.nombre.localeCompare(b.nombre,'es'));
@@ -585,8 +670,19 @@ function render(){
     items.forEach(p=>{
       const it=pedido[p.id];
       const tiene=!!(it&&it.cant);
+      if(p.sinStock){
+        html+=`<div class="fila sin-stock" id="f_${p.id}">
+          <div class="prod-cell">${p.foto?`<img class="prod-thumb" src="${p.foto}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`:''}<div class="nom">${p.nombre}<small class="bulto">Bulto: ${p.bultoLabel}</small></div></div>
+          <div class="pr menor sinst">Sin stock</div>
+          <div class="pr mayor sinst">—</div>
+          <div class="cant"><a class="b-consultar" target="_blank" rel="noopener"
+             href="https://wa.me/${WA_MAYORISTA}?text=${encodeURIComponent('Hola! Vi en la lista mayorista que *'+p.nombre+'* (art. '+p.id+') está sin stock. ¿Me avisan cuándo vuelve?')}">Consultar</a></div>
+          <div class="sub"></div>
+        </div>`;
+        return;
+      }
       html+=`<div class="fila${tiene?' tiene':''}" id="f_${p.id}">
-        <div class="nom">${p.nombre}<small class="bulto">Bulto: ${p.bultoLabel}</small></div>
+        <div class="prod-cell">${p.foto?`<img class="prod-thumb" src="${p.foto}" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">`:''}<div class="nom">${p.nombre}<small class="bulto">Bulto: ${p.bultoLabel}</small></div></div>
         <div class="pr menor">$${fmt(p.pu)}</div>
         <div class="pr mayor">$${fmt(p.pb)}</div>
         <div class="cant">
@@ -675,7 +771,8 @@ function recuperar(){
 }
 
 /* Total del pedido. `minimo` es 0 cuando ya no es el primer pedido.
-   `alcanza` dice si se puede enviar (siempre true si no hay mínimo vigente). */
+   `alcanza` dice si se llego al minimo (siempre true si no hay minimo vigente).
+   Es solo para los carteles: el envio nunca se frena. */
 function totales(){
   let n=0, total=0, bultos=0;
   Object.keys(pedido).forEach(id=>{
@@ -797,12 +894,10 @@ function actualizarBarra(){
 function enviar(){
   const ids=idsDelPedido();
   if(!ids.length){ alert('Todavía no cargaste cantidades.\n\nEscribí cuántos bultos querés en el casillero de la derecha de cada producto.'); return; }
-  const t=totales();
-  // El mínimo rige SOLO en el primer pedido (igual que la web)
-  if(!t.alcanza){
-    alert('Tu primer pedido tiene un mínimo de compra de $'+fmt(t.minimo)+'.\n\nTotal actual: $'+fmt(t.total)+'\nFaltan: $'+fmt(t.minimo-t.total)+'\n\nA partir de tu segundo pedido comprás sin mínimo.');
-    return;
-  }
+  // El mínimo orienta, pero NO frena el envío: igual que en la web, el pedido se
+  // manda y se confirma por WhatsApp. Antes esta página lo frenaba con un cartel
+  // y la web no, así que el mismo cliente podía mandar el pedido desde una y
+  // desde la otra no.
   abrirCheckout();   // primero los datos del cliente, después WhatsApp
 }
 /* ── Buscador predictivo (mismo criterio que la tienda: empieza con > palabra > contiene) ── */
@@ -810,8 +905,28 @@ let tBusq=null;
 function alEscribir(v){
   clearTimeout(tBusq);
   document.getElementById('qx').classList.toggle('on',!!(v||'').trim());
+  document.getElementById('qSticky').value=v||'';
+  document.getElementById('qxSticky').classList.toggle('on',!!(v||'').trim());
   sugerencias(v);
   tBusq=setTimeout(()=>{ filtro=(v||'').trim(); render(); },260);
+}
+function buscarSticky(v){
+  clearTimeout(tBusq);
+  document.getElementById('q').value=v||'';
+  document.getElementById('qx').classList.toggle('on',!!(v||'').trim());
+  document.getElementById('qxSticky').classList.toggle('on',!!(v||'').trim());
+  document.getElementById('sug').classList.remove('on');
+  tBusq=setTimeout(()=>{ filtro=(v||'').trim(); render(); },180);
+}
+function teclaSticky(e){
+  if(e.key==='Enter'){e.preventDefault();clearTimeout(tBusq);filtro=document.getElementById('qSticky').value.trim();render();}
+}
+/* La búsqueda vive en buscador.js, el mismo de la tienda. */
+function _buscar(texto){
+  return palBuscar(PRODS,texto,p=>{
+    const c=CATS.find(x=>x.id===p.cat);
+    return {nombre:p.nombre,marca:p.marca,envase:p.envase,rubro:c?c.n:'',sellos:p.sellos};
+  });
 }
 function sugerencias(v){
   const caja=document.getElementById('sug');
@@ -823,13 +938,9 @@ function sugerencias(v){
     if(cn.startsWith(q))s=3; else if(cn.split(' ').some(w=>w.startsWith(q)))s=2; else if(cn.includes(q))s=1;
     return {c,s};
   }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2);
-  const prod=PRODS.map(p=>{
-    const tn=_norm(p.nombre); let s=0;
-    if(tn.startsWith(q))s=3; else if(tn.split(' ').some(w=>w.startsWith(q)))s=2; else if(tn.includes(q))s=1;
-    return {p,s};
-  }).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
+  const prod=_buscar(v).prods;
   const vistos=new Set(), top=[];
-  for(const{p}of prod){ if(vistos.has(p.nombre))continue; vistos.add(p.nombre); top.push(p); if(top.length>=6)break; }
+  for(const p of prod){ if(vistos.has(p.nombre))continue; vistos.add(p.nombre); top.push(p); if(top.length>=6)break; }
   if(!rub.length&&!top.length){ caja.classList.remove('on'); caja.innerHTML=''; return; }
   caja.innerHTML =
     rub.map(x=>`<div class="sug-it rubro" data-t="r" data-v="${x.c.id}" onmousedown="elegirRubro('${x.c.id}')">${x.c.n}</div>`).join('')+
@@ -879,17 +990,29 @@ function teclaBuscador(e){
 function ocultarSugPronto(){ setTimeout(()=>document.getElementById('sug').classList.remove('on'),160); }
 function limpiar(){
   document.getElementById('q').value='';
+  document.getElementById('qSticky').value='';
   filtro='';
   document.getElementById('sug').classList.remove('on');
   document.getElementById('qx').classList.remove('on');
+  document.getElementById('qxSticky').classList.remove('on');
   render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
+function limpiarSticky(){
+  clearTimeout(tBusq);document.getElementById('q').value='';document.getElementById('qSticky').value='';
+  document.getElementById('sug').classList.remove('on');document.getElementById('qx').classList.remove('on');document.getElementById('qxSticky').classList.remove('on');filtro='';render();document.getElementById('qSticky').focus();
+}
+function actualizarMiniCatalogo(){
+  const top=document.getElementById('top');
+  document.getElementById('catalogMini').classList.toggle('on',window.scrollY>(top.offsetHeight+80));
+}
+window.addEventListener('scroll',actualizarMiniCatalogo,{passive:true});
+actualizarMiniCatalogo();
 
 var _RETIRO = {
   minorista: {   // en la distribuidora el retiro es en el depósito de Guaymallén
-    dirCorta: 'Ruta Prov. 50 Nº 13080, KM 8 — Guaymallén',
-    dirLarga: 'Ruta Provincial 50 Nº 13080, KM 8 — Guaymallén, Mendoza',
+    dirCorta: 'RP50 13080, km 8 — Guaymallén',
+    dirLarga: 'RP50 13080, km 8 — Guaymallén, Mendoza',
     horarioCorto: 'Lun–Vie 8 a 16 · Sáb 8 a 13hs',
     horarioLargo: 'Lunes a Viernes 08:00 a 16:00hs · Sábados 08:00 a 13:00hs',
     mapa: 'https://maps.app.goo.gl/MXySPy9mbBFm8oVaA'
@@ -913,12 +1036,102 @@ function _coSet(id, val) {
   var el = document.getElementById(id);
   if (el && !el.value && val) el.value = val;
 }
+/* ── ENVÍOS AL INTERIOR (VÍA CARGO) ───────────────────────────────────────────
+   Dentro del Gran Mendoza el reparto es propio y no hace falta nada. Fuera, el
+   paquete lo lleva Vía Cargo y para entregarlo piden el DNI y el mail de quien
+   lo retira. Se preguntan una sola vez: quedan guardados en el mismo perfil que
+   ya recuerda el nombre y la dirección, así que el pedido siguiente no agrega
+   ningún paso. */
+var _GRAN_MENDOZA = [
+  'capital','ciudad','ciudad de mendoza','mendoza','godoy cruz','guaymallen','las heras',
+  'lujan de cuyo','lujan','maipu',
+  // Barrios y distritos que la gente escribe en vez del departamento
+  'dorrego','villa nueva','san jose','san francisco del monte','el challao','panquehua',
+  'el bermejo','el sauce','rodeo de la cruz','villa hipodromo','gobernador benegas',
+  'chacras de coria','carrodilla','vistalba','perdriel','mayor drummond','la puntilla',
+  'coquimbito','general gutierrez','gutierrez','luzuriaga','russell','pedro molina',
+  'nueva ciudad','5ta seccion','quinta seccion','4ta seccion','cuarta seccion','challao'
+];
+
+function _sinTildes(s){
+  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/* ¿La dirección queda fuera del Gran Mendoza? Si la provincia no es Mendoza, sí.
+   Si es Mendoza, se mira la localidad: lo que no reconocemos se toma como
+   interior, que es el lado seguro (mejor pedir los datos de más que quedarse
+   sin ellos cuando el pedido ya salió). */
+function _esInterior(loc, prov){
+  var p = _sinTildes(prov);
+  if (p && p.indexOf('mendoza') < 0) return true;
+  var l = _sinTildes(loc);
+  if (!l) return false;
+  return !_GRAN_MENDOZA.some(function(x){
+    return l === x || l.indexOf(x) >= 0 || (x.length > 4 && x.indexOf(l) >= 0);
+  });
+}
+
+/* La localidad y la provincia de lo que esté elegido ahora: una dirección
+   guardada o la que se está escribiendo. Las direcciones viejas no tenían esos
+   campos sueltos, así que se sacan del texto. */
+function _coLocProv(){
+  var sel = document.querySelector('#coDirOpts input[name="coDirSel"]:checked');
+  if (sel && sel.value !== '__otra') {
+    var d = _coDirsCache[parseInt(sel.value, 10)];
+    if (d) {
+      if (d.loc || d.prov) return { loc: d.loc || '', prov: d.prov || '' };
+      var partes = String(d.dir || '').split(',');
+      return { loc: (partes[1] || '').trim(), prov: (partes[2] || '').trim() };
+    }
+  }
+  return {
+    loc: ((document.getElementById('coLocalidad') || {}).value || '').trim(),
+    prov: ((document.getElementById('coProvincia') || {}).value || '').trim()
+  };
+}
+
+function _coActualizarCargo(){
+  var caja = document.getElementById('coCargo');
+  if (!caja) return;
+  var lp = _coLocProv();
+  var hace = _coEntrega === 'domicilio' && _esInterior(lp.loc, lp.prov);
+  caja.classList.toggle('hidden', !hace);
+  if (hace) {
+    // Si todavía no escribió nada, se completa con lo guardado y, el nombre,
+    // con el de quien hace el pedido.
+    var p = _coCargarPerfil() || {};
+    var n = document.getElementById('coCargoNombre');
+    if (n && !n.value) n.value = (p.cargoNombre || (document.getElementById('coNombreDom') || {}).value || '').trim();
+    var d = document.getElementById('coCargoDni');
+    if (d && !d.value) d.value = p.cargoDni || '';
+    var m = document.getElementById('coCargoMail');
+    if (m && !m.value) m.value = p.cargoMail || '';
+  }
+}
+window._coActualizarCargo = _coActualizarCargo;
+
+(function(){
+  // Se revisa mientras escribe la localidad: el bloque aparece y desaparece solo.
+  document.addEventListener('input', function(ev){
+    if (!ev.target || !ev.target.id) return;
+    if (ev.target.id === 'coLocalidad' || ev.target.id === 'coProvincia') _coActualizarCargo();
+  });
+  document.addEventListener('change', function(ev){
+    if (ev.target && ev.target.name === 'coDirSel') _coActualizarCargo();
+  });
+})();
+
 function _coAutocompletar() {
   var p = _coCargarPerfil();
   if (!p || !Object.keys(p).length) return;
   _coSet('coNombre', p.nombre);
   _coSet('coNombreDom', p.nombre);
   _coSet('coHorarioRetiro', p.horarioRetiro);
+  // Los datos de Vía Cargo, si alguna vez los cargó: así no los vuelve a tipear.
+  _coSet('coCargoNombre', p.cargoNombre || p.nombre);
+  _coSet('coCargoDni', p.cargoDni);
+  _coSet('coCargoMail', p.cargoMail);
   // Los detalles de la dirección (piso, tipo, entre calles, indicaciones) viven en cada
   // dirección guardada; los campos quedan vacíos para cargar una dirección nueva.
 }
@@ -1211,6 +1424,18 @@ function coEnviar() {
     direccion = dirObj.dir;
     // Si marcó el pin del mapa en esta sesión, queda guardado con la dirección elegida
     if (_coCoords && !(dirObj.lat && dirObj.lng)) { dirObj.lat = _coCoords.lat; dirObj.lng = _coCoords.lng; }
+    // Fuera del Gran Mendoza: los datos que pide Vía Cargo para entregar.
+    var _cargo = null;
+    if (_esInterior(dirObj.loc, dirObj.prov)) {
+      _coActualizarCargo();
+      var _cn = (document.getElementById('coCargoNombre').value || '').trim();
+      var _cd = (document.getElementById('coCargoDni').value || '').replace(/[^0-9]/g, '');
+      var _cm = (document.getElementById('coCargoMail').value || '').trim();
+      if (!_cn) { _coMarkRequired('coCargoNombre'); return; }
+      if (_cd.length < 7) { _coMarkRequired('coCargoDni'); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(_cm)) { _coMarkRequired('coCargoMail'); return; }
+      _cargo = { nombre: _cn, dni: _cd, mail: _cm };
+    }
     deliveryMsg = '\n\n🚚 *ENVÍO A DOMICILIO*\n👤 ' + nombre;
     deliveryMsg += '\n📍 ' + direccion;
     if (dirObj.piso) deliveryMsg += '\n🏠 Piso/Depto: ' + dirObj.piso;
@@ -1224,6 +1449,12 @@ function coEnviar() {
       var _q = /mendoza/i.test(direccion) ? direccion : direccion + ', Mendoza, Argentina';
       deliveryMsg += '\n\uD83D\uDD17 Ver en Google Maps: https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(_q);
     }
+    if (_cargo) {
+      deliveryMsg += '\n\n📦 *ENVÍO AL INTERIOR · VÍA CARGO*';
+      deliveryMsg += '\n👤 Retira: ' + _cargo.nombre;
+      deliveryMsg += '\n🪪 DNI: ' + _cargo.dni;
+      deliveryMsg += '\n✉️ Email: ' + _cargo.mail;
+    }
     deliveryMsg += '\n💳 Pago: Transferencia bancaria';
   }
 
@@ -1231,10 +1462,7 @@ function coEnviar() {
   var ids = idsDelPedido();
   if (!ids.length) { alert('Todavía no cargaste cantidades.'); return; }
   var t = totales();
-  if (!t.alcanza) {   // red de seguridad: no se envía un primer pedido por debajo del mínimo
-    alert('Tu primer pedido tiene un mínimo de compra de $'+fmt(t.minimo)+'.\n\nFaltan: $'+fmt(t.minimo-t.total));
-    return;
-  }
+  // Sin freno por el mínimo: igual que en la web.
   // Mismo formato que el pedido mayorista de la web
   var msg = '📦 *Pedido Mayorista - Paladear Distribuidora*\n\n';
   ids.forEach(function(id){
@@ -1252,6 +1480,11 @@ function coEnviar() {
     if (horario) _perfil.horarioRetiro = horario;
   } else {
     _perfil.direccion = direccion;
+    if (_cargo) {
+      _perfil.cargoNombre = _cargo.nombre;
+      _perfil.cargoDni = _cargo.dni;
+      _perfil.cargoMail = _cargo.mail;
+    }
     var _dl = direccion.trim().toLowerCase();
     var _dirsArr = _cuentaDirecciones(_perfil).filter(function(d){ return d.dir.trim().toLowerCase() !== _dl; });
     _dirsArr.unshift(dirObj);
@@ -1292,7 +1525,7 @@ function _coMarkRequired(id) {
 
 /* ── El banner sigue el total real del pedido ── */
 /* El banner muestra la condición REAL del cliente:
-   - Primer pedido: barra de progreso hacia el mínimo de $250.000.
+   - Primer pedido: barra de progreso hacia el mínimo de $150.000.
    - Del segundo en adelante: no hay mínimo, así que no se muestra barra ni meta. */
 function pintarBanner(){
   var cnt=document.getElementById('descbCnt'), fill=document.getElementById('descbFill'),
@@ -1356,7 +1589,7 @@ cargar();
         <div class="checkout-delivery-opts">
           <button class="checkout-delivery-btn" onclick="coElegirEntrega('retiro')">
             <span class="checkout-delivery-ic retiro"><img src="nav-inicio.png" alt="" aria-hidden="true"></span>
-            <div class="checkout-delivery-txt"><b>Retiro en el depósito</b><small id="coRetiroSub">Ruta Prov. 50 Nº 13080, KM 8 — Guaymallén</small></div>
+            <div class="checkout-delivery-txt"><b>Retiro en el depósito</b><small id="coRetiroSub">RP50 13080, km 8 — Guaymallén</small></div>
             <span class="checkout-delivery-arr">›</span>
           </button>
           <button class="checkout-delivery-btn" onclick="coElegirEntrega('domicilio')">
@@ -1439,6 +1672,30 @@ cargar();
           <textarea id="coIndicaciones" placeholder="Ej: casa rosada, tocar timbre 2 veces" class="co-input" rows="2"></textarea>
         </div>
         </div><!-- /coDirDetalles -->
+
+        <!-- Fuera del Gran Mendoza el paquete viaja por Via Cargo y, para
+             retirarlo, el transporte pide el DNI y el mail de quien lo busca.
+             Este bloque aparece solo en ese caso y queda guardado: del segundo
+             pedido en adelante ya viene completo. -->
+        <div id="coCargo" class="co-cargo hidden">
+          <div class="co-cargo-tit">Envío al interior · Vía Cargo</div>
+          <div class="co-cargo-sub">Como tu dirección está fuera del Gran Mendoza, el pedido viaja por
+            Vía Cargo. Para retirarlo te piden estos datos. Los guardamos para la próxima vez.</div>
+          <div class="co-field" style="margin-bottom:8px">
+            <label>Nombre de quien retira <span style="color:#e53935">*</span></label>
+            <input type="text" id="coCargoNombre" placeholder="Nombre y apellido" class="co-input" autocomplete="name">
+          </div>
+          <div class="co-field-row">
+            <div class="co-field" style="flex:1;margin-bottom:0">
+              <label>DNI <span style="color:#e53935">*</span></label>
+              <input type="text" id="coCargoDni" placeholder="Ej: 30123456" class="co-input" inputmode="numeric" maxlength="12">
+            </div>
+            <div class="co-field" style="flex:1.4;margin-bottom:0">
+              <label>Email <span style="color:#e53935">*</span></label>
+              <input type="email" id="coCargoMail" placeholder="nombre@mail.com" class="co-input" autocomplete="email" inputmode="email">
+            </div>
+          </div>
+        </div>
         <button class="wa-btn" style="margin-top:8px" onclick="coEnviar()"><svg viewBox="0 0 24 24" width="19" height="19" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2.006 22l4.984-1.307A9.961 9.961 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.25a8.24 8.24 0 01-4.258-1.178l-.306-.181-3.157.828.844-3.07-.2-.319A8.25 8.25 0 1112 20.25z"/></svg> Enviar pedido por WhatsApp</button>
         <div class="co-saved-hint">💾 Guardamos tus datos en este dispositivo para tu próximo pedido. <a href="#" onclick="coBorrarPerfil();return false">Borrar mis datos</a></div>
       </div>
